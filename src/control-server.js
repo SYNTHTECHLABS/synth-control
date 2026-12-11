@@ -499,7 +499,7 @@ function serveAsset(res, p) {
   const rel = p.replace(/^\/web\//, '').replace(/\.\./g, '');
   const file = path.join(WEB_DIR, rel);
   const ext = path.extname(file).toLowerCase();
-  const types = { '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.html': 'text/html; charset=utf-8', '.webmanifest': 'application/manifest+json' };
+  const types = { '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.html': 'text/html; charset=utf-8', '.webmanifest': 'application/manifest+json' };
   sendFile(res, file, types[ext] || 'application/octet-stream');
 }
 

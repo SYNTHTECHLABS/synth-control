@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#030806">
 <title>SYNTH.CONTROL · Universe</title>
 <link rel="manifest" href="/web/manifest.webmanifest">
+<link rel="icon" href="/web/assets/logo.jpg">
+<link rel="apple-touch-icon" href="/web/assets/logo.jpg">
 <style>
 :root{--bg:#030806;--panel:#07110c;--panel2:#0a1712;--line:#153a25;--accent:#61ff8b;--cyan:#69e5ff;--amber:#ffd166;--danger:#ff6b7d;--muted:#7ea58b;--text:#d8ffe4;--glow:#61ff8b88;--safe-b:env(safe-area-inset-bottom,0px)}
 html[data-theme="jarvis"]{--bg:#020a12;--panel:#06121f;--panel2:#0a1b2e;--line:#143a5c;--accent:#39d8ff;--cyan:#8fe9ff;--amber:#ffd166;--danger:#ff6b8b;--muted:#7fa8c7;--text:#dff3ff;--glow:#39d8ff88}
@@ -14,7 +16,8 @@ html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 ui-mono
 body{background-image:radial-gradient(circle at 10% -10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 45%),radial-gradient(circle at 110% 0,color-mix(in srgb,var(--cyan) 20%,transparent),transparent 40%);min-height:100dvh;padding-bottom:calc(16px + var(--safe-b))}
 header{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(7px);border-bottom:1px solid var(--line);padding:10px 14px 0}
 .top{display:flex;align-items:center;gap:11px}
-.logo{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:900;color:var(--bg);background:linear-gradient(135deg,var(--accent),var(--cyan));box-shadow:0 0 18px var(--glow)}
+.logo{width:34px;height:34px;border-radius:9px;overflow:hidden;box-shadow:0 0 18px var(--glow);background:var(--panel2)}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
 .top h1{margin:0;font-size:16px;letter-spacing:.14em;color:var(--accent);text-shadow:0 0 10px var(--glow)}
 .top h1 span{color:var(--cyan)}
 .top .meta{margin-left:auto;text-align:right;color:var(--muted);font-size:10px;line-height:1.5}
@@ -91,7 +94,7 @@ html[data-theme="jarvis"] #toast{background:#0a1b2e}
 <body>
 <header>
   <div class="top">
-    <div class="logo">S</div>
+    <div class="logo"><img src="/web/assets/logo.jpg" alt="SYNTH Logo"></div>
     <div><h1>SYNTH<span>.CONTROL</span></h1><div class="id" id="sub">Universe Control Center</div></div>
     <div class="meta"><div id="clock">—</div><div id="ver">v—</div></div>
     <button class="themebtn" id="themeBtn">◐ Design</button>

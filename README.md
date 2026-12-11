@@ -5,7 +5,15 @@
 > Teil von **SYNTH.UNIVERSE** · *Build your own mobile infrastructure.*
 > Status: **BETA** — auf echtem Gerät (Galaxy Z Fold7, Termux) getestet, Smoke-Test grün.
 
-![Platzhalter für Screenshot](docs/screenshot-dashboard.png)
+<p align="center">
+  <img src="web/assets/logo.jpg" alt="SYNTH Logo" width="120">
+</p>
+
+**Dashboard — zwei Designs per Umschalter:**
+
+| SYNTH-Architekt | Jarvis |
+|:---:|:---:|
+| ![Architekt-Design](docs/screenshot-architekt.jpg) | ![Jarvis-Design](docs/screenshot-jarvis.jpg) |
 
 ## Was es kann
 
