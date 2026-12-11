@@ -1,0 +1,17 @@
+# Laufzeit-/Nutzerdaten — NIE committen
+node_modules/
+*.log
+logs/
+runtime.json
+server.pid
+
+# Secrets & echte Konfiguration
+config.json
+*.token
+.env
+.env.*
+
+# OS/Editor
+.DS_Store
+*.tmp
+*.swp

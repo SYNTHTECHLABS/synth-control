@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Syntax-Check (Server + Demo)
+        run: |
+          node -e "require('./src/control-server.js')"
+          node --check demo/demo-clock.js
+          node --check demo/demo-echo.js
+      - name: Smoke-Test
+        run: |
+          mkdir -p ~/.cache
+          bash tests/smoke.sh
+      - name: Secret-Scan (grob)
+        run: |
+          if grep -RInE "(token\"?\s*[:=]\s*\"[0-9a-f]{32,})|BEGIN (RSA|OPENSSH) PRIVATE KEY" --include='*.json' --include='*.js' . ; then
+            echo "Mögliches Secret gefunden"; exit 1; fi
+          echo "ok"

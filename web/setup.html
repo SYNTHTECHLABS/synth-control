@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SYNTH.CONTROL · Einrichtung</title>
+<style>
+:root{--bg:#070d0c;--card:#0e1b18;--line:#1f3a33;--text:#eafff5;--muted:#8fb0a6;--green:#4fe59a;--blue:#6bc6ff;--r:16px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1000px 500px at 80% -10%,#10241d,transparent 60%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:560px;margin:auto;padding:24px 16px}
+.logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--blue));display:grid;place-items:center;font-weight:900;color:#06130d;font-size:20px}
+h1{font-size:22px;margin:16px 0 4px}.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+input[type=number]{width:100%;background:#050b09;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font-size:16px;font-family:inherit}
+.row{display:flex;align-items:center;gap:10px;margin-top:12px}
+.row input{width:20px;height:20px;accent-color:var(--green)}
+.btn{appearance:none;border:none;border-radius:12px;padding:14px;font-weight:800;font-size:15px;width:100%;margin-top:8px;color:#06130d;background:linear-gradient(90deg,var(--green),#2fd3c6)}
+.btn:active{transform:scale(.99)}
+.step{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tok{background:#050b09;border:1px dashed var(--green);border-radius:10px;padding:12px;font-family:ui-monospace,monospace;font-size:13px;word-break:break-all;color:var(--green);margin:10px 0}
+.warn{background:#2a1c10;border:1px solid #5a3a16;color:#ffd9a6;border-radius:10px;padding:12px;font-size:13px;line-height:1.5;margin-top:10px}
+.ok{color:var(--green)} .hidden{display:none}
+code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">S</div>
+  <h1>SYNTH.CONTROL</h1>
+  <div class="sub">Android Control Center · Ersteinrichtung</div>
+
+  <div id="form">
+    <div class="card">
+      <div class="step">Schritt 1 · Port</div>
+      <p style="font-size:14px;color:var(--muted)">Auf welchem lokalen Port soll das Control-Center laufen? Bindung ist immer <code>127.0.0.1</code> (nur dein Gerät).</p>
+      <label for="port">Port</label>
+      <input type="number" id="port" value="3030" min="1024" max="65535">
+      <div class="row"><input type="checkbox" id="demo" checked><label for="demo" style="margin:0">Zwei neutrale Demo-Dienste anlegen (empfohlen zum Testen)</label></div>
+    </div>
+    <div class="card">
+      <div class="step">Schritt 2 · Bridge-Suchordner</div>
+      <p style="font-size:14px;color:var(--muted)">Ordner, die der Bridge-Connector nach Diensten durchsucht (einer pro Zeile). Leer = Standard <code>~/synth/apps</code>.</p>
+      <label for="roots">Suchordner</label>
+      <textarea id="roots" placeholder="~/synth/apps&#10;~/synthlog-core" style="width:100%;min-height:72px;background:#050b09;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font-size:14px;font-family:ui-monospace,monospace"></textarea>
+    </div>
+    <div class="card">
+      <div class="step">Schritt 3 · Abschluss</div>
+      <p style="font-size:14px;color:var(--muted)">Beim Abschluss wird ein <b>Zugriffs-Token</b> erzeugt. Es schützt alle verändernden Aktionen (Start/Stop). Bewahre es sicher auf.</p>
+      <button class="btn" id="go">Einrichtung abschließen</button>
+    </div>
+  </div>
+
+  <div id="done" class="hidden">
+    <div class="card">
+      <div class="step ok">✓ Fertig</div>
+      <h1 style="font-size:18px">Einrichtung abgeschlossen</h1>
+      <p style="font-size:14px;color:var(--muted)">Dein Zugriffs-Token:</p>
+      <div class="tok" id="tok"></div>
+      <div class="warn">Dieses Token wird jetzt in diesem Browser gespeichert, damit das Dashboard es nutzen kann. Notiere es dir zusätzlich — es wird nicht erneut angezeigt.</div>
+      <button class="btn" id="toDash">Zum Dashboard</button>
+    </div>
+  </div>
+</div>
+<script>
+var $=function(s){return document.getElementById(s)};
+$('go').onclick=function(){
+  $('go').disabled=true;$('go').textContent='…';
+  fetch('/api/v1/setup',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({port:Number($('port').value),installDemo:$('demo').checked,discoverRoots:$('roots').value.split('\n').map(function(s){return s.trim()}).filter(Boolean)})})
+  .then(function(r){return r.json()}).then(function(d){
+    if(!d.ok){$('go').disabled=false;$('go').textContent='Einrichtung abschließen';alert(d.message||'Fehler');return}
+    try{localStorage.setItem('synth_control_token',d.token)}catch(e){}
+    try{localStorage.setItem('synth_control_port',String(d.port))}catch(e){}
+    $('tok').textContent=d.token;
+    $('form').classList.add('hidden');$('done').classList.remove('hidden');
+    $('toDash').onclick=function(){
+      // Falls Port geändert wurde, muss der Server neu gestartet werden; Hinweis geben
+      location.href='http://127.0.0.1:'+d.port+'/';
+    };
+  }).catch(function(){$('go').disabled=false;$('go').textContent='Einrichtung abschließen';alert('Verbindungsfehler')});
+};
+</script>
+</body>
+</html>

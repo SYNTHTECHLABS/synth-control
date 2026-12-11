@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="de" data-theme="architekt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030806">
+<title>SYNTH.CONTROL · Universe</title>
+<link rel="manifest" href="/web/manifest.webmanifest">
+<style>
+:root{--bg:#030806;--panel:#07110c;--panel2:#0a1712;--line:#153a25;--accent:#61ff8b;--cyan:#69e5ff;--amber:#ffd166;--danger:#ff6b7d;--muted:#7ea58b;--text:#d8ffe4;--glow:#61ff8b88;--safe-b:env(safe-area-inset-bottom,0px)}
+html[data-theme="jarvis"]{--bg:#020a12;--panel:#06121f;--panel2:#0a1b2e;--line:#143a5c;--accent:#39d8ff;--cyan:#8fe9ff;--amber:#ffd166;--danger:#ff6b8b;--muted:#7fa8c7;--text:#dff3ff;--glow:#39d8ff88}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+body{background-image:radial-gradient(circle at 10% -10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 45%),radial-gradient(circle at 110% 0,color-mix(in srgb,var(--cyan) 20%,transparent),transparent 40%);min-height:100dvh;padding-bottom:calc(16px + var(--safe-b))}
+header{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(7px);border-bottom:1px solid var(--line);padding:10px 14px 0}
+.top{display:flex;align-items:center;gap:11px}
+.logo{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:900;color:var(--bg);background:linear-gradient(135deg,var(--accent),var(--cyan));box-shadow:0 0 18px var(--glow)}
+.top h1{margin:0;font-size:16px;letter-spacing:.14em;color:var(--accent);text-shadow:0 0 10px var(--glow)}
+.top h1 span{color:var(--cyan)}
+.top .meta{margin-left:auto;text-align:right;color:var(--muted);font-size:10px;line-height:1.5}
+.themebtn{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--accent);border-radius:8px;padding:7px 9px;font:inherit;font-size:11px;letter-spacing:.05em}
+.kpis{display:flex;gap:8px;margin:10px 0 8px;flex-wrap:wrap}
+.kpi{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:5px 10px;font-size:11px;color:var(--muted)}
+.kpi b{color:var(--accent);font-size:15px;margin-right:4px}
+.kpi.warn b{color:var(--amber)}.kpi.bad b{color:var(--danger)}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{flex:none;background:none;border:1px solid transparent;border-bottom:none;color:var(--muted);padding:9px 13px;border-radius:9px 9px 0 0;font:inherit;font-size:12px;letter-spacing:.05em}
+nav button.on{color:var(--accent);border-color:var(--line);background:var(--panel);text-shadow:0 0 8px var(--glow)}
+main{padding:14px;max-width:1100px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.hero{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));border-radius:11px;padding:14px;margin-bottom:12px}
+.hero h2{margin:0 0 4px;font-size:16px;color:var(--accent);letter-spacing:.06em}.hero p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.5}
+.steps{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px 0}.steps::-webkit-scrollbar{display:none}
+.step{flex:0 0 auto;min-width:140px;max-width:180px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:11px;color:var(--muted)}
+.step b{display:block;color:var(--text);font-size:12px;margin-bottom:3px}
+.step .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:10px;font-weight:900;margin-right:6px}
+.cathead{font-size:11px;letter-spacing:.14em;color:var(--cyan);margin:18px 2px 8px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:8px}
+.card.run{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent),0 0 18px color-mix(in srgb,var(--accent) 12%,transparent)}
+.crow{display:flex;align-items:center;gap:9px}
+.ico{font-size:22px;line-height:1}
+.name{font-weight:700;color:#eafff0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{color:var(--muted);font-size:11px;margin-top:1px}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;background:#2a3b31;margin-left:auto}
+.dot.on{background:var(--accent);box-shadow:0 0 8px var(--accent)}.dot.inst{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.sum{font-size:11.5px;color:#9cc2a8;line-height:1.5}
+html[data-theme="jarvis"] .sum{color:#9fc8e0}
+.badges{display:flex;gap:5px;flex-wrap:wrap}
+.b{font-size:10px;letter-spacing:.05em;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--muted)}
+.b.port{color:var(--cyan);border-color:color-mix(in srgb,var(--cyan) 40%,var(--line))}
+.b.run{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.b.inst{color:var(--cyan)}.b.sens{color:var(--danger);border-color:#6b1f2a}.b.biz{color:var(--amber);border-color:#5a4a1e}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:1px}
+.acts button{background:#0c1d15;border:1px solid var(--line);color:var(--accent);padding:7px 11px;border-radius:7px;font:inherit;font-size:12px;min-height:40px}
+html[data-theme="jarvis"] .acts button{background:#0a1b2e}
+.acts button:active{transform:scale(.97)}
+.acts button.primary{color:var(--bg);background:linear-gradient(90deg,var(--accent),var(--cyan));border:none;font-weight:700}
+.acts button.cyan{color:var(--cyan)}.acts button.stop{color:var(--amber)}.acts button.rm{color:var(--danger);border-color:#6b1f2a}
+.acts button:disabled{opacity:.3}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font-size:11px;color:#bfe9cc;background:#050b09;border:1px solid var(--line);border-radius:8px;padding:9px;max-height:200px;overflow:auto;display:none}
+pre.on{display:block}
+.set{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:13px;margin-bottom:11px}
+.set h3{margin:0 0 4px;font-size:13px;color:var(--accent);letter-spacing:.05em}
+.set p{margin:0 0 10px;color:var(--muted);font-size:11.5px;line-height:1.5}
+.field{display:flex;align-items:center;gap:9px;margin:7px 0}
+.field label{flex:1;min-width:0;font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.field .mut{color:var(--muted);font-size:10px}
+input[type=text],input[type=number]{width:120px;background:#050b09;border:1px solid var(--line);color:var(--text);padding:9px;border-radius:7px;font:inherit;font-size:12px}
+input.wide{width:100%}
+.btn{appearance:none;background:#0c1d15;border:1px solid var(--line);color:var(--accent);padding:10px 13px;border-radius:8px;font:inherit;font-weight:700;min-height:42px}
+html[data-theme="jarvis"] .btn{background:#0a1b2e}
+.btn.primary{color:var(--bg);background:linear-gradient(90deg,var(--accent),var(--cyan));border:none}
+.empty{color:var(--muted);font-size:12px;padding:26px 8px;text-align:center}
+.tokbar{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:11px;margin:10px 0;font-size:12px}
+.tokbar input{width:100%;margin-top:8px}
+/* Dienste */
+.svc{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:9px}
+.svc.run{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.id{font-size:11px;color:var(--muted)}
+.risk{display:inline-block;font-size:10px;padding:1px 6px;border-radius:5px;border:1px solid #6b1f2a;color:var(--danger);margin-left:6px}
+/* Bridge */
+.prop{background:var(--panel);border:1px dashed var(--line);border-radius:9px;padding:11px;margin-bottom:9px}.prop.known{opacity:.5}
+.argv{font-size:11px;color:#bfe9cc;background:#050b09;border:1px solid var(--line);border-radius:7px;padding:7px;margin:7px 0;overflow-x:auto;white-space:nowrap}
+.sechead{display:flex;align-items:center;gap:8px;margin:18px 2px 9px}.sechead h2{font-size:12px;letter-spacing:.1em;color:var(--cyan);margin:0}
+#toast{position:fixed;left:50%;bottom:calc(18px + var(--safe-b));transform:translateX(-50%) translateY(16px);background:#0c1d15;border:1px solid var(--line);color:var(--accent);padding:10px 15px;border-radius:9px;opacity:0;transition:.25s;z-index:30;max-width:90vw;font-size:12.5px}
+html[data-theme="jarvis"] #toast{background:#0a1b2e}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}#toast.err{color:var(--danger);border-color:#6b1f2a}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo">S</div>
+    <div><h1>SYNTH<span>.CONTROL</span></h1><div class="id" id="sub">Universe Control Center</div></div>
+    <div class="meta"><div id="clock">—</div><div id="ver">v—</div></div>
+    <button class="themebtn" id="themeBtn">◐ Design</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <nav>
+    <button class="on" id="tabUni" onclick="showView('uni')">🚀 Universe</button>
+    <button id="tabSvc" onclick="showView('svc')">🛰️ Dienste</button>
+    <button id="tabSet" onclick="showView('set')">⚙️ Einstellungen</button>
+  </nav>
+</header>
+<main>
+  <div class="tokbar" id="tokbar" style="display:none">
+    <b style="color:var(--amber)">Zugriffs-Token benötigt.</b> Installieren, Starten/Stoppen, Entfernen und Einstellungen brauchen das bei der Einrichtung erzeugte Token.
+    <input id="tokInput" placeholder="Token hier einfügen" autocomplete="off">
+    <button class="btn primary" style="margin-top:8px;width:100%" id="tokSave">Token speichern</button>
+  </div>
+
+  <!-- UNIVERSE -->
+  <div class="view on" id="view-uni">
+    <div class="hero">
+      <h2 id="uniTitle">SYNTH.UNIVERSE</h2>
+      <p id="uniTag">Build your own mobile infrastructure.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><b><span class="n">1</span>Token</b>Token oben einfügen.</div>
+      <div class="step"><b><span class="n">2</span>Tool wählen</b>Eine App aus dem Katalog aussuchen.</div>
+      <div class="step"><b><span class="n">3</span>Installieren</b>Ein Tipp — läuft lokal auf deinem Gerät.</div>
+      <div class="step"><b><span class="n">4</span>Starten & Öffnen</b>Auf dem 49xx-Port, den du frei wählst.</div>
+    </div>
+    <div id="catalog"><div class="empty">Lade Katalog …</div></div>
+  </div>
+
+  <!-- DIENSTE -->
+  <div class="view" id="view-svc">
+    <div id="list"></div>
+    <div class="sechead"><h2>🔌 BRIDGE · DIENSTE ENTDECKEN</h2><button class="btn" style="margin-left:auto;min-height:36px;padding:7px 11px" onclick="discover()">Scannen</button></div>
+    <div class="id" id="scanHint" style="margin:0 2px 9px">Durchsucht die konfigurierten Ordner nach Diensten.</div>
+    <div id="props"></div>
+  </div>
+
+  <!-- EINSTELLUNGEN -->
+  <div class="view" id="view-set">
+    <div class="set">
+      <h3>Port-Serie</h3>
+      <p>SYNTH.CONTROL hat den festen Port <b id="ctrlPort">4900</b>. Alle installierbaren Tools liegen in der Serie darüber. Hier legst du die Basis fest — jedes Tool bekommt Basis + Position (z. B. Basis 4910 → 4910, 4911, 4912 …).</p>
+      <div class="field"><label>Serien-Basis</label><input type="number" id="seriesBase" min="1024" max="65000"></div>
+      <button class="btn primary" onclick="saveSeries()">Serie speichern</button>
+    </div>
+    <div class="set">
+      <h3>Ports pro Tool</h3>
+      <p>Optional: einzelnen Tools einen eigenen Port geben (überschreibt die Serie). Leer lassen = Serien-Port.</p>
+      <div id="portFields"><div class="empty">…</div></div>
+      <button class="btn primary" onclick="savePorts()">Ports speichern</button>
+    </div>
+    <div class="set">
+      <h3>Erweitert</h3>
+      <p>Installationsziel und Bundle-Quelle. Normal nicht ändern.</p>
+      <div class="field"><label>Installationsziel (base)</label></div>
+      <input type="text" class="wide" id="uBase" placeholder="~/synth/apps">
+      <div class="field" style="margin-top:9px"><label>Bundle-Quelle (source)</label></div>
+      <input type="text" class="wide" id="uSource" placeholder="…/04-blueprints">
+      <button class="btn" style="margin-top:10px" onclick="savePaths()">Pfade speichern</button>
+    </div>
+  </div>
+</main>
+<div id="toast"></div>
+<script>
+var $=function(s){return document.getElementById(s)};
+var TOKEN=null;try{TOKEN=localStorage.getItem('synth_control_token')}catch(e){}
+var CFG={};
+function toast(m,err){var t=$('toast');t.textContent=m;t.className='show'+(err?' err':'');clearTimeout(t._t);t._t=setTimeout(function(){t.className=''},3000)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
+function hdr(){var h={'Content-Type':'application/json'};if(TOKEN)h['X-Synth-Token']=TOKEN;return h}
+function needTok(){if(!TOKEN){$('tokbar').style.display='block';toast('Token benötigt',1);return true}return false}
+
+/* Theme */
+(function(){var t='architekt';try{t=localStorage.getItem('synth_control_theme')||'architekt'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
+function themeLabel(){var t=document.documentElement.getAttribute('data-theme');$('themeBtn').textContent=t==='jarvis'?'◐ Jarvis':'◐ Architekt'}
+$('themeBtn').onclick=function(){var cur=document.documentElement.getAttribute('data-theme');var nx=cur==='jarvis'?'architekt':'jarvis';document.documentElement.setAttribute('data-theme',nx);try{localStorage.setItem('synth_control_theme',nx)}catch(e){}themeLabel()};
+themeLabel();
+
+/* Clock */
+setInterval(function(){var d=new Date();$('clock').textContent=d.toLocaleTimeString('de-DE')},1000);
+
+/* Views */
+window.showView=function(v){
+  ['uni','svc','set'].forEach(function(x){$('view-'+x).classList.toggle('on',x===v);$('tab'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('on',x===v)});
+  if(v==='uni')loadUniverse();else if(v==='svc')refresh();else loadSettings();
+};
+
+/* ===== UNIVERSE ===== */
+var UNI={apps:[]};
+function appActions(a){
+  if(a.core)return '<button class="cyan" onclick="uOpenSelf()">Dies ist das Kontrollzentrum</button>';
+  var h='';
+  if(!a.installed){h+='<button class="primary" onclick="uInstall(\''+a.slug+'\')">Installieren</button>';}
+  else{
+    if(a.running){h+='<button class="primary" onclick="uOpen('+a.port+')">Öffnen ↗</button><button class="stop" onclick="uAct(\''+a.slug+'\',\'stop\')">Stoppen</button>';}
+    else{h+='<button class="primary" onclick="uAct(\''+a.slug+'\',\'start\')">Starten</button>';}
+    h+='<button class="rm" onclick="uRemove(\''+a.slug+'\',\''+esc(a.name)+'\')">Entfernen</button>';
+  }
+  return h;
+}
+function appCard(a){
+  var dot=a.running?'dot on':(a.installed?'dot inst':'dot');
+  var badges='<span class="b port">:'+a.port+(a.fixedPort?' fix':'')+'</span>';
+  if(a.running)badges+='<span class="b run">● läuft</span>';else if(a.installed)badges+='<span class="b inst">installiert</span>';else badges+='<span class="b">nicht installiert</span>';
+  if(a.category==='business')badges+='<span class="b biz">Business</span>';
+  if(a.risk&&a.risk!=='normal')badges+='<span class="b sens">'+esc(a.risk)+'</span>';
+  return '<div class="card'+(a.running?' run':'')+'"><div class="crow"><div class="ico">'+esc(a.icon||'●')+'</div>'+
+    '<div style="flex:1;min-width:0"><div class="name">'+esc(a.name)+'</div><div class="tag">'+esc(a.tagline||'')+'</div></div><span class="'+dot+'"></span></div>'+
+    '<div class="badges">'+badges+'</div><div class="sum">'+esc(a.summary||'')+'</div>'+
+    '<div class="acts">'+appActions(a)+'</div><pre id="ulog-'+a.slug+'"></pre></div>';
+}
+function loadUniverse(){
+  fetch('/api/v1/universe').then(function(r){return r.json()}).then(function(d){
+    UNI=d;$('uniTitle').textContent=d.universe||'SYNTH.UNIVERSE';$('uniTag').textContent=d.tagline||'';
+    var cats=d.categories||{};var byCat={};(d.apps||[]).forEach(function(a){(byCat[a.category]=byCat[a.category]||[]).push(a)});
+    var html='';Object.keys(cats).forEach(function(ck){var list=byCat[ck];if(!list)return;list.sort(function(x,y){return(x.order||99)-(y.order||99)});html+='<div class="cathead">'+esc(cats[ck])+'</div><div class="grid">'+list.map(appCard).join('')+'</div>'});
+    $('catalog').innerHTML=html||'<div class="empty">Katalog leer.</div>';
+    var inst=d.apps.filter(function(a){return a.installed&&!a.core}).length;
+    var run=d.apps.filter(function(a){return a.running&&!a.core}).length;
+    $('kpis').innerHTML='<div class="kpi"><b>'+(d.apps.length-1)+'</b>Tools</div><div class="kpi"><b>'+inst+'</b>installiert</div><div class="kpi"><b>'+run+'</b>aktiv</div><div class="kpi">Serie <b>'+d.portSeriesBase+'</b></div>';
+  }).catch(function(){$('catalog').innerHTML='<div class="empty">Katalog nicht erreichbar.</div>'});
+}
+window.uOpen=function(port){window.open('http://127.0.0.1:'+port+'/','_blank')};
+window.uOpenSelf=function(){toast('Du bist hier 🙂')};
+window.uInstall=function(slug){if(needTok())return;var pre=$('ulog-'+slug);pre.textContent='Installiere … (einen Moment)';pre.classList.add('on');
+  fetch('/api/v1/universe/install',{method:'POST',headers:hdr(),body:JSON.stringify({slug:slug})}).then(function(r){return r.json()}).then(function(d){pre.textContent=(d.output||d.message||'').trim()||'(keine Ausgabe)';toast(d.ok?'Installiert ✓':'Installation fehlgeschlagen',!d.ok);if(!d.ok&&/token/i.test(d.message||''))$('tokbar').style.display='block';loadUniverse()}).catch(function(){pre.textContent='Verbindungsfehler';toast('Verbindungsfehler',1)})};
+window.uAct=function(slug,action){if(needTok())return;
+  fetch('/api/v1/universe/'+action,{method:'POST',headers:hdr(),body:JSON.stringify({slug:slug})}).then(function(r){return r.json()}).then(function(d){toast(d.ok?(d.message||'ok'):(d.message||'Fehler'),!d.ok);setTimeout(loadUniverse,action==='start'?1500:800)}).catch(function(){toast('Verbindungsfehler',1)})};
+window.uRemove=function(slug,name){if(needTok())return;if(!confirm('"'+name+'" entfernen?\n\nDas Programm wird gelöscht, deine Daten/Einstellungen dieser App bleiben erhalten.'))return;
+  var pre=$('ulog-'+slug);pre.textContent='Entferne …';pre.classList.add('on');
+  fetch('/api/v1/universe/uninstall',{method:'POST',headers:hdr(),body:JSON.stringify({slug:slug})}).then(function(r){return r.json()}).then(function(d){pre.textContent=(d.output||d.message||'').trim();toast(d.ok?'Entfernt ✓':'Fehler',!d.ok);loadUniverse()}).catch(function(){toast('Verbindungsfehler',1)})};
+
+/* ===== DIENSTE ===== */
+function svcCard(s){var risk=s.risk&&s.risk!=='normal'?'<span class="risk">'+esc(s.risk)+'</span>':'';var run=s.state==='running';
+  return '<div class="svc'+(run?' run':'')+'"><div class="crow"><div style="flex:1"><div class="name">'+esc(s.name)+risk+'</div><div class="id">'+esc(s.id)+(s.port?' · :'+s.port:'')+(s.pid?' · PID '+s.pid:'')+'</div></div><span class="dot'+(run?' on':'')+'"></span></div>'+
+    '<div class="acts" style="margin-top:9px"><button class="primary" onclick="act(\''+s.id+'\',\'start\','+(s.confirm?'true':'false')+')" '+(run?'disabled':'')+'>▶ Start</button><button class="stop" onclick="act(\''+s.id+'\',\'stop\',false)" '+(run?'':'disabled')+'>■ Stop</button><button class="cyan" onclick="showLog(\''+s.id+'\')">Log</button></div><pre id="log-'+s.id+'"></pre></div>'}
+function draw(d){$('ver').textContent='v'+d.version;
+  $('list').innerHTML=(d.services&&d.services.length)?d.services.map(svcCard).join(''):'<div class="empty">Keine Dienste in der lokalen Registry. Nutze die Bridge oder installiere Tools im Universe-Tab.</div>'}
+function refresh(){if(!$('view-svc').classList.contains('on'))return;fetch('/api/v1/status').then(function(r){return r.json()}).then(draw).catch(function(){})}
+window.act=function(id,action,cf){if(needTok())return;if(cf&&!confirm('Als riskant markiert. "'+action+'" ausführen?'))return;
+  fetch('/api/v1/service/'+id+'/'+action,{method:'POST',headers:hdr()}).then(function(r){return r.json()}).then(function(d){toast(d.ok?(d.message||'ok'):(d.message||'Fehler'),!d.ok);refresh()}).catch(function(){toast('Verbindungsfehler',1)})};
+window.showLog=function(id){var pre=$('log-'+id);if(pre.classList.contains('on')){pre.classList.remove('on');return}fetch('/api/v1/service/'+id+'/log').then(function(r){return r.text()}).then(function(t){pre.textContent=t||'(leer)';pre.classList.add('on')}).catch(function(){})};
+function pbadge(p){if(p.status==='known')return '<span class="b">○ bekannt</span>';if(p.portClash)return '<span class="b sens">⚠ Port belegt</span>';return '<span class="b run">＋ neu</span>'}
+function propCard(p){var argv=(p.start||[]).map(esc).join(' ');var isNew=p.status==='new';return '<div class="prop'+(isNew?'':' known')+'"><div class="crow"><div style="flex:1"><div class="name">'+esc(p.name||p.id)+'</div><div class="id">'+esc(p.source)+' · '+esc(p.id)+(p.port?' :'+p.port:'')+'</div></div>'+pbadge(p)+'</div><div class="argv">'+(argv||'(kein Start erkannt)')+'</div>'+(isNew?'<div class="acts"><button class="primary" onclick="importOne(\''+esc(p.id)+'\')">Übernehmen</button></div>':'')+'</div>'}
+window.discover=function(){fetch('/api/v1/discover').then(function(r){return r.json()}).then(function(d){$('scanHint').textContent='Suchordner: '+((d.roots||[]).join(', ')||'–');var ps=d.proposals||[];$('props').innerHTML=ps.length?ps.map(propCard).join(''):'<div class="empty">Nichts gefunden.</div>'}).catch(function(){toast('Scan fehlgeschlagen',1)})};
+window.importOne=function(id){if(needTok())return;fetch('/api/v1/discover/import',{method:'POST',headers:hdr(),body:JSON.stringify({ids:[id]})}).then(function(r){return r.json()}).then(function(d){toast(d.ok?'übernommen':'Fehler',!d.ok);refresh();discover()})};
+
+/* ===== EINSTELLUNGEN ===== */
+function loadSettings(){
+  fetch('/api/v1/config',{headers:hdr()}).then(function(r){return r.json()}).then(function(c){CFG=c;
+    $('seriesBase').value=c.portSeriesBase||4910;$('uBase').value=c.universeBase||'';$('uSource').value=c.universeSource||'';
+    // Pro-Tool-Felder aus dem Katalog
+    fetch('/api/v1/universe').then(function(r){return r.json()}).then(function(u){$('ctrlPort').textContent=u.controlPort||4900;
+      var rows=u.apps.filter(function(a){return !a.core}).sort(function(x,y){return(x.order||99)-(y.order||99)}).map(function(a){
+        var ov=(c.appPorts&&c.appPorts[a.slug])||'';
+        return '<div class="field"><label>'+esc(a.icon||'')+' '+esc(a.name)+' <span class="mut">(Serie: '+a.port+')</span></label><input type="number" min="1024" max="65535" data-slug="'+a.slug+'" value="'+ov+'" placeholder="'+a.port+'"></div>';
+      }).join('');
+      $('portFields').innerHTML=rows||'<div class="empty">—</div>';
+    });
+  }).catch(function(){toast('Config nicht ladbar',1)})}
+window.saveSeries=function(){if(needTok())return;var n=Number($('seriesBase').value);
+  fetch('/api/v1/config',{method:'POST',headers:hdr(),body:JSON.stringify({portSeriesBase:n})}).then(function(r){return r.json()}).then(function(d){toast(d.ok?'Serie gespeichert ✓':'Fehler',!d.ok);loadSettings()}).catch(function(){toast('Verbindungsfehler',1)})};
+window.savePorts=function(){if(needTok())return;var ap={};document.querySelectorAll('#portFields input[data-slug]').forEach(function(i){var v=i.value.trim();if(v)ap[i.getAttribute('data-slug')]=Number(v)});
+  fetch('/api/v1/config',{method:'POST',headers:hdr(),body:JSON.stringify({appPorts:ap})}).then(function(r){return r.json()}).then(function(d){toast(d.ok?'Ports gespeichert ✓ (beim nächsten Start aktiv)':'Fehler',!d.ok);loadSettings()}).catch(function(){toast('Verbindungsfehler',1)})};
+window.savePaths=function(){if(needTok())return;var b={};var ub=$('uBase').value.trim();var us=$('uSource').value.trim();if(ub)b.universeBase=ub;if(us)b.universeSource=us;
+  fetch('/api/v1/config',{method:'POST',headers:hdr(),body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(d){toast(d.ok?'Pfade gespeichert ✓':'Fehler',!d.ok)}).catch(function(){toast('Verbindungsfehler',1)})};
+
+/* init */
+$('tokSave').onclick=function(){var v=$('tokInput').value.trim();if(!v)return;TOKEN=v;try{localStorage.setItem('synth_control_token',v)}catch(e){}$('tokbar').style.display='none';toast('Token gespeichert ✓')};
+if(!TOKEN)$('tokbar').style.display='block';
+loadUniverse();
+setInterval(function(){if($('view-uni').classList.contains('on'))loadUniverse();else if($('view-svc').classList.contains('on'))refresh();},4000);
+</script>
+</body>
+</html>

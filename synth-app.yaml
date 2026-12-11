@@ -1,0 +1,28 @@
+schema: 1
+id: synth-control
+name: SYNTH.CONTROL
+version: 0.4.0
+category: infrastructure
+runtime: termux
+standalone: true
+summary: >
+  Android Control Center — verwalte lokale Termux-Dienste, Hintergrundprozesse
+  und Automatisierungen über ein zentrales Dashboard direkt auf dem Smartphone.
+web:
+  bind: 127.0.0.1
+  default_port: 4900
+  health_path: /api/v1/health
+dependencies:
+  node: ">=18"
+  npm_packages: []          # bewusst keine — reines Node, kein node_modules
+integrations:
+  tasker: optional
+  synth_health: optional
+permissions:
+  android_storage: false
+  root: false
+  network_outbound: false   # bindet nur loopback; startet lokale Dienste
+release:
+  status: beta
+  visibility: private
+  license: Apache-2.0

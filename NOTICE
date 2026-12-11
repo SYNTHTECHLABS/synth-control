@@ -1,0 +1,10 @@
+SYNTH.CONTROL
+Copyright 2026 SYNTH
+
+This product is part of the SYNTH.UNIVERSE project
+("Build your own mobile infrastructure").
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This software contains no third-party runtime dependencies
+(pure Node.js standard library). See THIRD_PARTY_NOTICES.md.

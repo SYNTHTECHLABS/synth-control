@@ -1,0 +1,55 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# SYNTH.CONTROL — Lifecycle-CLI (Notfallzugang; ein gestopptes Webinterface startet sich nicht selbst)
+# Befehle: start | stop | restart | status | doctor | logs
+set -u
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SERVER="$HERE/src/control-server.js"
+DATA_DIR="${SYNTH_CONTROL_DATA_DIR:-$HOME/.local/share/synth/control}"
+CONFIG_DIR="${SYNTH_CONTROL_CONFIG_DIR:-$HOME/.config/synth/control}"
+PIDFILE="$DATA_DIR/server.pid"
+LOG="$DATA_DIR/logs/server.log"
+mkdir -p "$DATA_DIR/logs"
+
+port_from_config(){ node -e "try{console.log(require('$CONFIG_DIR/config.json').port||3030)}catch(e){console.log(3030)}" 2>/dev/null || echo 3030; }
+
+is_running(){ [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE" 2>/dev/null)" 2>/dev/null; }
+
+cmd_start(){
+  if is_running; then echo "Läuft bereits (PID $(cat "$PIDFILE"))."; return 0; fi
+  setsid nohup node "$SERVER" >>"$LOG" 2>&1 < /dev/null &
+  echo $! > "$PIDFILE"
+  sleep 1 2>/dev/null || node -e "setTimeout(function(){},1200)" 2>/dev/null
+  if is_running; then echo "Gestartet (PID $(cat "$PIDFILE")) → http://127.0.0.1:$(port_from_config)/"; else echo "Start fehlgeschlagen, siehe $LOG"; return 1; fi
+}
+cmd_stop(){
+  if ! is_running; then echo "War nicht aktiv."; rm -f "$PIDFILE"; return 0; fi
+  local pid; pid="$(cat "$PIDFILE")"
+  kill -TERM "$pid" 2>/dev/null
+  for i in 1 2 3 4 5; do kill -0 "$pid" 2>/dev/null || break; sleep 1 2>/dev/null || true; done
+  kill -0 "$pid" 2>/dev/null && kill -KILL "$pid" 2>/dev/null
+  rm -f "$PIDFILE"; echo "Gestoppt."
+}
+cmd_status(){
+  if is_running; then echo "RUNNING pid=$(cat "$PIDFILE") port=$(port_from_config)"; else echo "STOPPED"; fi
+}
+cmd_doctor(){
+  echo "SYNTH.CONTROL doctor"
+  echo "  node    : $(command -v node || echo FEHLT) $(node -v 2>/dev/null)"
+  echo "  server  : $([ -f "$SERVER" ] && echo OK || echo FEHLT)"
+  echo "  config  : $([ -f "$CONFIG_DIR/config.json" ] && echo OK || echo '— (Setup nötig)')"
+  echo "  registry: $([ -f "$DATA_DIR/registry.json" ] && echo OK || echo '— (leer)')"
+  echo "  port    : $(port_from_config)"
+  node -e "require('$SERVER')" >/dev/null 2>&1 && echo "  syntax  : OK" || echo "  syntax  : FEHLER"
+}
+cmd_logs(){ tail -n "${2:-60}" "$LOG" 2>/dev/null || echo "kein Log"; }
+
+case "${1:-}" in
+  start) cmd_start;;
+  stop) cmd_stop;;
+  restart) cmd_stop; cmd_start;;
+  status) cmd_status;;
+  doctor) cmd_doctor;;
+  logs) cmd_logs "$@";;
+  *) echo "Verwendung: synth-control {start|stop|restart|status|doctor|logs}"; exit 1;;
+esac
