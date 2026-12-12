@@ -3,7 +3,7 @@
 # Commands: start | stop | restart | status | doctor | logs
 set -u
 
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
 SERVER="$HERE/src/control-server.js"
 DATA_DIR="${SYNTH_CONTROL_DATA_DIR:-$HOME/.local/share/synth/control}"
 CONFIG_DIR="${SYNTH_CONTROL_CONFIG_DIR:-$HOME/.config/synth/control}"
