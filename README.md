@@ -61,11 +61,11 @@ node -v
 ### 3. Get SYNTH.CONTROL
 
 ```bash
-git clone https://github.com/<YOUR-GITHUB-NAME>/synth-control.git
+git clone https://github.com/SYNTHTECHLABS/synth-control.git
 cd synth-control
 ```
 
-> As long as the repo is **private**, Git will ask for a login — a one-time `gh auth login` (GitHub CLI) or a personal access token. Once it is public, the clone works without a login.
+> The repo is **public**, so the clone works without a login.
 
 ### 4. Install and start
 
