@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # SYNTH.CONTROL Universe launcher — test (schema v2).
-# Catalog (12 apps, 49xx) -> port resolution (series + override) -> install/uninstall gates -> real install run.
+# Catalog (13 apps, 49xx) -> port resolution (series + override) -> install/uninstall gates -> real install run.
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SERVER="$HERE/src/control-server.js"
@@ -32,7 +32,7 @@ curl -s -X POST "http://127.0.0.1:$PORT/api/v1/config" -H "X-Synth-Token: $TOKEN
 
 U=$(curl -s "http://127.0.0.1:$PORT/api/v1/universe")
 N=$(echo "$U" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{console.log(JSON.parse(s).apps.length)}catch(e){console.log(0)}})")
-[ "${N:-0}" = "12" ] && pass "Catalog: 12 apps" || fail "Catalog has ${N:-0} apps (expected 12)"
+[ "${N:-0}" = "13" ] && pass "Catalog: 13 apps" || fail "Catalog has ${N:-0} apps (expected 13)"
 # GUARD/MESH/MOBILE-DEVOPS removed
 echo "$U" | grep -q '"slug":"guard"' && fail "guard still in catalog" || pass "GUARD removed"
 echo "$U" | grep -q '"slug":"mesh"' && fail "mesh still in catalog" || pass "MESH/concepts removed"

@@ -84,6 +84,12 @@
       "tagline": "Your content studio on the device.",
       "summary": "Content production (assets, jobs, plans) with NEUTRAL demo content; sensitive content removed.",
       "status": "beta", "risk": "sensitive", "repo": "synth-studio", "icon": "🎨", "order": 12
+    },
+    {
+      "slug": "tasker-gen", "name": "SYNTH.TASKER GEN", "seriesIndex": 11, "port": 4921, "category": "ai",
+      "tagline": "Turn plain language into importable Tasker tasks.",
+      "summary": "Generate Tasker tasks with your own Gemini CLI (read-only), review, then confirm-save a .tsk.xml into the Tasker import folder. Requires Gemini CLI + Tasker. Stores no keys.",
+      "status": "beta", "risk": "normal", "repo": "synth-tasker-gen", "icon": "🧩", "order": 13
     }
   ]
 }
