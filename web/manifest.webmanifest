@@ -1,7 +1,7 @@
 {
   "name": "SYNTH.CONTROL",
   "short_name": "CONTROL",
-  "description": "Android Control Center — verwalte lokale Termux-Dienste.",
+  "description": "Android Control Center — manage local Termux services.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#070d0c",

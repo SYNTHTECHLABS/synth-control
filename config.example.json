@@ -1,7 +1,7 @@
 {
-  "_comment": "Beispielkonfiguration. Die echte Datei wird vom Setup-Wizard unter ~/.config/synth/control/config.json erzeugt (mit 0600). NIEMALS ein echtes Token committen.",
+  "_comment": "Example configuration. The real file is created by the setup wizard at ~/.config/synth/control/config.json (with 0600). NEVER commit a real token.",
   "schema": "synth-control-config/1",
   "port": 4900,
   "bind": "127.0.0.1",
-  "token": "<wird-beim-setup-erzeugt>"
+  "token": "<generated-during-setup>"
 }

@@ -3,64 +3,64 @@
 Format: [Keep a Changelog](https://keepachangelog.com/) · SemVer.
 
 ## [0.4.0] — 2026-12-09 — DRAFT/BETA
-Kuratierter Store, 49xx-Portserie, frei definierbare Ports, Install/Entfernen und Design-Umschalter.
+Curated store, 49xx port series, freely definable ports, install/remove and theme toggle.
 
-### Neu
-- **Design wie das produktive Center** mit Umschalter **SYNTH-Architekt ⇄ Jarvis** (Monospace, `#030806`, Grün-Glow `#61ff8b`/Cyan `#69e5ff`; Jarvis = Cyan-Variante). Drei Ansichten: 🚀 Universe, 🛰️ Dienste, ⚙️ Einstellungen.
-- **Port-Modell:** CONTROL fest auf 4900; installierbare Apps in der Serie **49xx** (Basis 4910 + Position). `resolvedPort` = Per-App-Override > Serien-Basis+Index > Default.
-- **Einstellungsbereich:** Serien-Basis und Ports pro Tool frei definierbar (`portSeriesBase`, `appPorts` in `GET|POST /api/v1/config`).
-- **Port-Injektion beim Start:** Launcher schreibt den gewählten Port in die App-Config (+ `SYNTH_<SLUG>_PORT`), damit jede App verbindlich auf ihrem 49xx-Port bindet.
-- **Entfernen & Stoppen:** `POST /api/v1/universe/uninstall` (führt `uninstall.sh` ohne `--purge` aus → Nutzerdaten bleiben erhalten) und `POST /api/v1/universe/stop`. CONTROL kann sich nicht selbst entfernen/stoppen.
-- **Katalog kuratiert (Schema v2):** 12 Einträge. Raus: GUARD (Wunsch), MESH + MOBILE DEVOPS (reine Konzepte). Business-Tools (PAYPAL SYNC, MAILER, STUDIO) als eigene Kategorie, klar gekennzeichnet.
-- `tests/universe-smoke.sh` erweitert (12 Apps, Serien-/Override-Ports, Install-/Uninstall-Gates, echter Uninstall).
+### Added
+- **Theme matching the productive center** with a **SYNTH-Architect ⇄ Jarvis** toggle (monospace, `#030806`, green glow `#61ff8b`/cyan `#69e5ff`; Jarvis = cyan variant). Three views: 🚀 Universe, 🛰️ Services, ⚙️ Settings.
+- **Port model:** CONTROL fixed at 4900; installable apps in the **49xx** series (base 4910 + position). `resolvedPort` = per-app override > series base+index > default.
+- **Settings area:** series base and per-tool ports freely definable (`portSeriesBase`, `appPorts` in `GET|POST /api/v1/config`).
+- **Port injection at start:** the launcher writes the chosen port into the app config (+ `SYNTH_<SLUG>_PORT`), so each app reliably binds on its 49xx port.
+- **Remove & stop:** `POST /api/v1/universe/uninstall` (runs `uninstall.sh` without `--purge` → user data is preserved) and `POST /api/v1/universe/stop`. CONTROL cannot remove/stop itself.
+- **Curated catalog (schema v2):** 12 entries. Dropped: GUARD (by request), MESH + MOBILE DEVOPS (pure concepts). Business tools (PAYPAL SYNC, MAILER, STUDIO) as their own category, clearly marked.
+- `tests/universe-smoke.sh` extended (12 apps, series/override ports, install/uninstall gates, real uninstall).
 
-### Behoben
-- `probePort` liefert `{up,…}`: Lauf-Erkennung und Start-Idempotenz nutzen jetzt `.up` statt des (immer truthy) Objekts.
+### Fixed
+- `probePort` returns `{up,…}`: run detection and start idempotency now use `.up` instead of the (always truthy) object.
 
 ## [0.3.0] — 2026-12-09 — DRAFT/BETA
-Universe-Launcher: CONTROL wird zum Schritt-für-Schritt-Installer für das ganze SYNTH.UNIVERSE — auch für Laien bedienbar.
+Universe launcher: CONTROL becomes a step-by-step installer for the whole SYNTH.UNIVERSE — usable even by non-experts.
 
-### Neu
-- Eingebetteter Universe-Katalog (`universe/catalog.json`, 15 Apps) als zentrale Manifest-Quelle.
-- Endpunkte `GET /api/v1/universe` (Katalog + je App `installed`/`running`), `POST /api/v1/universe/install {slug}` (Token; führt das Bundle-`install.sh` per argv aus), `POST /api/v1/universe/start {slug}` (Token; startet die installierte App-CLI, idempotent via Port-Probe).
-- `GET|POST /api/v1/config` um `universeBase` (Installationsziel) und `universeSource` (Bundle-Quelle) erweitert.
-- Dashboard komplett überarbeitet: zwei Ansichten **🚀 Universe** (Store/Installer mit 4-Schritt-Onboarding, Kategorien, Status-Badges, Installieren/Starten/Öffnen) und **🛰️ Dienste** (Registry-Steuerung + Bridge).
-- Theme-Umschalter (SYNTH ⇄ „Jarvis"-Look) als Vorbereitung für weitere Templates.
-- `tests/universe-smoke.sh` (Katalog, Token-Gate, echter Install-Lauf gegen Dummy-Bundle, Start-/Konzept-Checks).
+### Added
+- Embedded Universe catalog (`universe/catalog.json`, 15 apps) as the central manifest source.
+- Endpoints `GET /api/v1/universe` (catalog + per-app `installed`/`running`), `POST /api/v1/universe/install {slug}` (Token; runs the bundle's `install.sh` via argv), `POST /api/v1/universe/start {slug}` (Token; starts the installed app CLI, idempotent via port probe).
+- `GET|POST /api/v1/config` extended with `universeBase` (installation target) and `universeSource` (bundle source).
+- Dashboard fully reworked: two views **🚀 Universe** (store/installer with 4-step onboarding, categories, status badges, install/start/open) and **🛰️ Services** (registry control + bridge).
+- Theme toggle (SYNTH ⇄ "Jarvis" look) as preparation for further templates.
+- `tests/universe-smoke.sh` (catalog, token gate, real install run against a dummy bundle, start/concept checks).
 
-### Sicherheit
-- Install/Start sind Token+Origin-pflichtig; Konzept-Apps werden abgelehnt; Installer-Aufruf als argv-`spawn` (kein Shell-String) mit Timeout.
+### Security
+- Install/start require token+origin; concept apps are rejected; the installer is invoked as argv `spawn` (not a shell string) with a timeout.
 
 ## [0.2.0] — 2026-12-09 — DRAFT/BETA
-Bridge-Connector: Dienste im Dateisystem automatisch finden und per Klick in die Registry übernehmen.
+Bridge connector: automatically find services in the filesystem and adopt them into the registry with a click.
 
-### Neu
-- Bridge-Scanner (`src/discover.js`), vier Erkennungsstufen: `synth-app.yaml` → `service.conf` → `start.sh` → `package.json`. Liest nur, führt nichts aus.
-- Endpunkte `GET /api/v1/discover`, `POST /api/v1/discover/import`, `GET|POST /api/v1/config` (Suchordner `discoverRoots`).
-- Dashboard-Abschnitt „Bridge · Dienste entdecken" mit Status-Badges (neu/bekannt/Port belegt) und Einzel- bzw. Sammel-Import.
-- Setup-Wizard nimmt Suchordner auf.
-- `tests/bridge-smoke.sh` (Fixture → Scan → Import → realer Start → Doppel-Import).
+### Added
+- Bridge scanner (`src/discover.js`), four detection tiers: `synth-app.yaml` → `service.conf` → `start.sh` → `package.json`. Reads only, runs nothing.
+- Endpoints `GET /api/v1/discover`, `POST /api/v1/discover/import`, `GET|POST /api/v1/config` (search folders `discoverRoots`).
+- Dashboard section "Bridge · Discover services" with status badges (new/known/port in use) and single or bulk import.
+- Setup wizard takes in search folders.
+- `tests/bridge-smoke.sh` (fixture → scan → import → real start → double import).
 
-### Sicherheit
-- Import erzeugt argv-Startbefehle (kein Shell-String) und läuft durch dieselbe `validateService`-Prüfung wie `PUT /api/v1/services`; Import ist Token-pflichtig und immer explizit.
+### Security
+- Import produces argv start commands (not a shell string) and runs through the same `validateService` check as `PUT /api/v1/services`; import is token-required and always explicit.
 
 ## [0.1.0] — 2026-12-09 — DRAFT/BETA
-Erster eigenständiger Blueprint-Build, abgeleitet aus dem produktiven `~/synth-control` (Audit: `03-private-source-audits/synth-control/SOURCE-AUDIT.md`).
+First standalone blueprint build, derived from the productive `~/synth-control` (audit: `03-private-source-audits/synth-control/SOURCE-AUDIT.md`).
 
-### Neu
-- Abhängigkeitsfreier Node-Server (`src/control-server.js`), API unter `/api/v1/*`.
-- Setup-Wizard (`web/setup.html`) + Dashboard (`web/dashboard.html`), mobil-first.
+### Added
+- Dependency-free Node server (`src/control-server.js`), API under `/api/v1/*`.
+- Setup wizard (`web/setup.html`) + dashboard (`web/dashboard.html`), mobile-first.
 - CLI `synth-control start|stop|restart|status|doctor|logs`.
-- Installer/Update/Uninstall (idempotent, Rollback, Nutzerdaten getrennt).
-- Zwei neutrale Demo-Dienste; Smoke-Test (`tests/smoke.sh`).
+- Installer/update/uninstall (idempotent, rollback, user data separated).
+- Two neutral demo services; smoke test (`tests/smoke.sh`).
 
-### Sicherheit
-- Dienststart als argv-`spawn` ohne Shell (ersetzt `bash -lc` der Altversion).
-- Token-Pflicht + Origin-Check für mutierende Endpunkte; Registry-Validierung.
-- Gezieltes PID-Stop statt `pkill`; Port-Kollisionserkennung.
+### Security
+- Service start as argv `spawn` without a shell (replaces the old version's `bash -lc`).
+- Token requirement + origin check for mutating endpoints; registry validation.
+- Targeted PID stop instead of `pkill`; port-collision detection.
 
-### Entfernt (gegenüber Produktivstand)
-- Alle kundenspezifischen Registry-Einträge entfernt; Auslieferung enthält nur neutrale Demo-Dienste.
+### Removed (compared to the productive state)
+- All customer-specific registry entries removed; the delivery contains only neutral demo services.
 
-### Offen
-- Reboot/Resume-, Portkonflikt-UI- und Zwei-Installationen-Tests; Autostart (opt-in); Lizenz/Sichtbarkeit.
+### Open
+- Reboot/resume, port-conflict UI and two-installation tests; autostart (opt-in); license/visibility.

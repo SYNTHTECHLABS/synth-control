@@ -1,29 +1,29 @@
 # BLUEPRINT — SYNTH.CONTROL
 
-## Kurz
+## In brief
 
-SYNTH.CONTROL ist ein lokales Control-Center für Android/Termux: eine Registry eigener Dienste plus ein Web-Dashboard zum Starten/Stoppen/Überwachen. Zielgruppe: Menschen, die mehrere Termux-Dienste/Automatisierungen auf dem Smartphone betreiben und eine verständliche Steuerung statt Shell-Jonglage wollen.
+SYNTH.CONTROL is a local control center for Android/Termux: a registry of your own services plus a web dashboard to start/stop/monitor them. Target audience: people who run several Termux services/automations on their smartphone and want understandable control instead of shell juggling.
 
-## Problem / Nutzen
+## Problem / benefit
 
-Wer auf dem Handy mehrere Hintergrunddienste fährt (Pipelines, Watcher, Gateways), verliert schnell den Überblick: Was läuft? Auf welchem Port? Wie neu starten? SYNTH.CONTROL macht das sichtbar und steuerbar — sicher und ohne globale Kill-Kommandos.
+Anyone running several background services on their phone (pipelines, watchers, gateways) quickly loses track: What is running? On which port? How to restart it? SYNTH.CONTROL makes this visible and controllable — safely and without global kill commands.
 
-## Architektur
+## Architecture
 
 ```
 Browser (127.0.0.1:PORT)
-   │  HTTP + Token (mutierend) / Origin-Check
+   │  HTTP + token (mutating) / origin check
    ▼
-control-server.js  (reines Node, kein node_modules)
-   ├─ Registry   ~/.local/share/synth/control/registry.json   (Dienst-Definitionen, argv)
-   ├─ Runtime    ~/.local/share/synth/control/runtime.json     (PID-Zuordnung)
-   ├─ Config     ~/.config/synth/control/config.json           (Port, Bind, Token; 0600)
-   └─ spawn(argv) ─► lokale Dienste (detached, Logs in logs/<id>.log)
+control-server.js  (pure Node, no node_modules)
+   ├─ Registry   ~/.local/share/synth/control/registry.json   (service definitions, argv)
+   ├─ Runtime    ~/.local/share/synth/control/runtime.json     (PID mapping)
+   ├─ Config     ~/.config/synth/control/config.json           (port, bind, token; 0600)
+   └─ spawn(argv) ─► local services (detached, logs in logs/<id>.log)
 ```
 
-Keine zentrale Runtime nötig. Optional koppelbar mit anderen SYNTH-Apps, aber nicht erforderlich.
+No central runtime required. Optionally couplable with other SYNTH apps, but not required.
 
-## Dienst-Definition (Registry)
+## Service definition (registry)
 
 ```json
 {
@@ -31,93 +31,93 @@ Keine zentrale Runtime nötig. Optional koppelbar mit anderen SYNTH-Apps, aber n
   "name": "Demo · Clock Service",
   "type": "service",
   "port": 39001,
-  "cwd": "~/pfad",
-  "start": ["/usr/bin/node", "/pfad/dienst.js"],
+  "cwd": "~/path",
+  "start": ["/usr/bin/node", "/path/service.js"],
   "stop": null,
   "autostart": "manual",
   "risk": "normal",
   "confirm": false,
-  "note": "Kurzbeschreibung"
+  "note": "Short description"
 }
 ```
 
-`start`/`stop` sind **argv-Listen** (kein Shell-String). `confirm: true` erzwingt im UI eine Rückfrage (für produktive/riskante Dienste).
+`start`/`stop` are **argv lists** (not a shell string). `confirm: true` forces a confirmation prompt in the UI (for productive/risky services).
 
 ## API
 
 ```
-GET  /api/v1/health                         # offen; {ok,app,version,setup}
-GET  /api/v1/status                          # offen (nur lesend)
-GET  /api/v1/services                        # offen (nur lesend) — Registry
-PUT  /api/v1/services                        # Token — Registry validiert ersetzen
+GET  /api/v1/health                         # open; {ok,app,version,setup}
+GET  /api/v1/status                          # open (read-only)
+GET  /api/v1/services                        # open (read-only) — registry
+PUT  /api/v1/services                        # Token — replace registry, validated
 POST /api/v1/service/:id/(start|stop|restart)# Token
-GET  /api/v1/service/:id/log                 # offen (nur lesend) — letzte 200 Zeilen
-GET  /api/v1/config                          # offen (nur lesend) — u.a. discoverRoots
-POST /api/v1/config                          # Token — discoverRoots setzen
-GET  /api/v1/discover                        # offen (nur lesend) — Bridge-Scan {roots,proposals}
-POST /api/v1/discover/import                 # Token — {ids:[]} validiert in Registry übernehmen
-GET  /api/v1/universe                         # offen (nur lesend) — Katalog + port/installed/running
+GET  /api/v1/service/:id/log                 # open (read-only) — last 200 lines
+GET  /api/v1/config                          # open (read-only) — incl. discoverRoots
+POST /api/v1/config                          # Token — set discoverRoots
+GET  /api/v1/discover                        # open (read-only) — bridge scan {roots,proposals}
+POST /api/v1/discover/import                 # Token — adopt {ids:[]} into registry, validated
+GET  /api/v1/universe                         # open (read-only) — catalog + port/installed/running
 POST /api/v1/universe/(install|start|stop|uninstall)  # Token — {slug}
 
-POST /api/v1/setup                           # nur im Setup-Modus
+POST /api/v1/setup                           # setup mode only
 ```
 
-## Einrichtung
+## Setup
 
-1. `bash install.sh` → kopiert nach `~/synth/apps/synth-control`, verlinkt CLI.
+1. `bash install.sh` → copies to `~/synth/apps/synth-control`, links the CLI.
 2. `synth-control start`.
-3. Browser `http://127.0.0.1:3030/` → Wizard (Port, Demo-Dienste) → Token notieren.
-4. Dashboard: Dienste steuern.
+3. Browser `http://127.0.0.1:3030/` → wizard (port, demo services) → note the token.
+4. Dashboard: control services.
 
-## Normalbetrieb (Beispiel)
+## Normal operation (example)
 
-Demo-Dienst `demo-clock` starten → Status wird `running`, Port 39001 antwortet; stoppen → `stopped`. Eigene Dienste über `PUT /api/v1/services` oder (später) einen Registry-Editor im UI hinzufügen.
+Start the demo service `demo-clock` → status becomes `running`, port 39001 responds; stop it → `stopped`. Add your own services via `PUT /api/v1/services` or (later) a registry editor in the UI.
 
-## Universe-Launcher (Apps installieren — für Laien)
+## Universe launcher (installing apps — for non-experts)
 
-CONTROL ist der Einstiegspunkt ins SYNTH.UNIVERSE. Die **Universe-Ansicht** zeigt den kuratierten Katalog (`universe/catalog.json`, Schema v2) nach Kategorie, mit 4-Schritt-Onboarding (Token → Tool wählen → Installieren → Starten & Öffnen). Jede Karte zeigt Zustand (**nicht installiert / installiert / läuft**) + Port und bietet *Installieren*, *Starten/Stoppen*, *Öffnen* und *Entfernen*.
+CONTROL is the entry point into the SYNTH.UNIVERSE. The **Universe view** shows the curated catalog (`universe/catalog.json`, schema v2) by category, with a 4-step onboarding (token → pick tool → install → start & open). Each card shows state (**not installed / installed / running**) + port and offers *Install*, *Start/Stop*, *Open* and *Remove*.
 
-**Design:** Umschalter **SYNTH-Architekt** (Default, wie das produktive Center: Monospace, `#030806`, Grün-Glow `#61ff8b`, Cyan-Akzent) ⇄ **Jarvis** (Cyan-Variante). Drei Ansichten: Universe · Dienste · Einstellungen.
+**Theme:** toggle **SYNTH-Architect** (default, like the productive center: monospace, `#030806`, green glow `#61ff8b`, cyan accent) ⇄ **Jarvis** (cyan variant). Three views: Universe · Services · Settings.
 
-**Ports:** CONTROL hat einen **festen** Port (4900). Installierbare Tools liegen in der **49xx-Serie** (Basis + Position). Auflösung: Per-App-Override > `portSeriesBase`+`seriesIndex` > Katalog-Default. Alles im **Einstellungsbereich** frei definierbar.
+**Ports:** CONTROL has a **fixed** port (4900). Installable tools live in the **49xx series** (base + position). Resolution: per-app override > `portSeriesBase`+`seriesIndex` > catalog default. Everything freely definable in the **Settings** area.
 
-- `GET /api/v1/universe` — Katalog + je App aufgelöster `port`, `installed`, `running`, plus `portSeriesBase`/`controlPort`.
-- `POST /api/v1/universe/install {slug}` (Token) — führt `install.sh` des Bundles unter `universeSource` per argv-`spawn` (Timeout) aus.
-- `POST /api/v1/universe/start {slug}` (Token) — schreibt den aufgelösten Port in die App-Config (+ `SYNTH_<SLUG>_PORT`) und startet die App-CLI; idempotent via `probePort().up`.
-- `POST /api/v1/universe/stop {slug}` (Token) — stoppt die App-CLI.
-- `POST /api/v1/universe/uninstall {slug}` (Token) — `uninstall.sh` **ohne** `--purge` → Programm weg, **Nutzerdaten bleiben**. CONTROL ist gegen Selbst-Stop/-Uninstall gesperrt.
+- `GET /api/v1/universe` — catalog + per-app resolved `port`, `installed`, `running`, plus `portSeriesBase`/`controlPort`.
+- `POST /api/v1/universe/install {slug}` (Token) — runs the bundle's `install.sh` under `universeSource` via argv `spawn` (timeout).
+- `POST /api/v1/universe/start {slug}` (Token) — writes the resolved port into the app config (+ `SYNTH_<SLUG>_PORT`) and starts the app CLI; idempotent via `probePort().up`.
+- `POST /api/v1/universe/stop {slug}` (Token) — stops the app CLI.
+- `POST /api/v1/universe/uninstall {slug}` (Token) — `uninstall.sh` **without** `--purge` → program gone, **user data stays**. CONTROL is locked against self-stop/self-uninstall.
 - `GET|POST /api/v1/config` — `universeBase`, `universeSource`, `portSeriesBase`, `appPorts{slug:port}`.
 
-## Bridge-Connector (Dienste entdecken)
+## Bridge connector (discovering services)
 
-Der Bridge-Connector durchsucht konfigurierte Ordner (`discoverRoots`, Standard `~/synth/apps`) und schlägt gefundene Dienste zur Übernahme in die Registry vor. Er **liest nur** und führt nichts aus; der Import ist immer explizit (Token-pflichtig).
+The bridge connector scans configured folders (`discoverRoots`, default `~/synth/apps`) and proposes discovered services for adoption into the registry. It **reads only** and runs nothing; the import is always explicit (token-required).
 
-Erkennung in vier Stufen (höchste Priorität zuerst):
+Detection in four tiers (highest priority first):
 
-1. **`synth-app.yaml`** (Manifest) → `id`, `name`, Port, CLI `scripts/synth-<id> start`.
-2. **`service.conf`** (`ID/NAME/MODE/ENTRY/PORT/CWD`) → `node <ENTRY>` bzw. Skript.
+1. **`synth-app.yaml`** (manifest) → `id`, `name`, port, CLI `scripts/synth-<id> start`.
+2. **`service.conf`** (`ID/NAME/MODE/ENTRY/PORT/CWD`) → `node <ENTRY>` or script.
 3. **`start.sh`** → `bash start.sh`.
 4. **`package.json`** (`main`) → `node <main>`.
 
-Jeder Vorschlag enthält einen argv-Startbefehl (kein Shell-String), `cwd`, Port und Quelle. Das UI markiert **neu**, **bekannt** und **Port belegt**; der Import validiert jeden Eintrag über dieselbe `validateService`-Prüfung wie `PUT /api/v1/services` und setzt `risk:normal`, `confirm:false`, `note:"Importiert via Bridge (<Quelle>)"`. Suchordner sind im Setup-Wizard und über `POST /api/v1/config` änderbar.
+Each proposal contains an argv start command (not a shell string), `cwd`, port and source. The UI marks **new**, **known** and **port in use**; the import validates each entry through the same `validateService` check as `PUT /api/v1/services` and sets `risk:normal`, `confirm:false`, `note:"Imported via bridge (<source>)"`. Search folders are changeable in the setup wizard and via `POST /api/v1/config`.
 
-## Autostart / Lifecycle
+## Autostart / lifecycle
 
-- Autostart via Termux:Boot ist **opt-in** (nicht Teil des MVP). Hinweis: Android-Doze/Prozesslimits, Wake-Lock nur bewusst.
-- Update: `update.sh` (Code-Backup + Rollback bei Syntaxfehler, Nutzerdaten unangetastet).
-- Backup/Restore der App-Konfiguration: Config/Registry liegen als einfache JSON-Dateien unter `~/.config` bzw. `~/.local/share` — sichern = kopieren.
+- Autostart via Termux:Boot is **opt-in** (not part of the installer). Note: Android Doze/process limits, wake-lock only deliberately.
+- Update: `update.sh` (code backup + rollback on syntax error, user data untouched).
+- Backup/restore of the app configuration: config/registry are plain JSON files under `~/.config` and `~/.local/share` — back up = copy.
 
-## Getestet
+## Tested
 
-- Gerät: Galaxy Z Fold7, Termux, Node (siehe `synth-control doctor`).
-- `tests/smoke.sh`: Setup → Token-Pflicht (401 ohne Token) → Start → Status `running` → Port-Probe → Stop → `stopped`. **grün** (2026-12-09).
-- `tests/bridge-smoke.sh`: Fixture mit 4 Dienst-Typen → `GET /api/v1/discover` findet alle (Quellen service.conf/start.sh/manifest/package.json) → Import ohne Token = 401 → Import übernimmt 4 → importierter Dienst startet real (Port-Probe) → Doppel-Import übersprungen. **grün** (2026-12-09).
-- Noch offen: Reboot/Resume-Verhalten, Zwei-Installationen-Test, Portkonflikt-UI, reale Mehr-Dienste-Last.
+- Device: Galaxy Z Fold7, Termux, Node (see `synth-control doctor`).
+- `tests/smoke.sh`: setup → token requirement (401 without token) → start → status `running` → port probe → stop → `stopped`. **green** (2026-12-09).
+- `tests/bridge-smoke.sh`: fixture with 4 service types → `GET /api/v1/discover` finds all (sources service.conf/start.sh/manifest/package.json) → import without token = 401 → import adopts 4 → imported service starts for real (port probe) → double import skipped. **green** (2026-12-09).
+- Still open: reboot/resume behavior, two-installation test, port-conflict UI, real multi-service load.
 
-## Grenzen
+## Limits
 
-Siehe README §Grenzen und SECURITY.md. Kein externer Zugriff, kein TLS, kein Root.
+See README §Limits and SECURITY.md. No external access, no TLS, no root.
 
-## Lizenz
+## License
 
-`pending`. Vorschlag MIT oder Apache-2.0 (eigener Code ist abhängigkeitsfrei). Entscheidung durch Auftraggeber vor Veröffentlichung; bis dahin keine Weitergabe-Zusage. Branding (Name „SYNTH") separat regeln.
+`pending`. Proposal MIT or Apache-2.0 (own code is dependency-free). Decision by the client before publication; until then no redistribution commitment. Branding (the name "SYNTH") to be handled separately.

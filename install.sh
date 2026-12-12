@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # SYNTH.CONTROL — Installer (idempotent, Termux/Android)
-# Installiert nach ~/synth/apps/synth-control und verlinkt die CLI.
-# Keine globalen Paket-Upgrades, kein Root, keine Remote-Pipe-in-Shell.
+# Installs to ~/synth/apps/synth-control and links the CLI.
+# No global package upgrades, no root, no remote pipe-to-shell.
 set -Eeuo pipefail
 
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,19 +15,19 @@ echo "============================================================"
 echo " SYNTH.CONTROL · Installation"
 echo "============================================================"
 
-# 1) Voraussetzungen
-command -v node >/dev/null 2>&1 || { echo "FEHLER: node nicht gefunden. In Termux: pkg install nodejs"; exit 1; }
+# 1) Prerequisites
+command -v node >/dev/null 2>&1 || { echo "ERROR: node not found. In Termux: pkg install nodejs"; exit 1; }
 say "node    : $(node -v)"
 case "$(uname -o 2>/dev/null)-$PREFIX" in
-  *com.termux*) say "umgebung: Termux erkannt";;
-  *) say "umgebung: WARNUNG — kein Termux erkannt, fahre dennoch fort";;
+  *com.termux*) say "env     : Termux detected";;
+  *) say "env     : WARNING — no Termux detected, continuing anyway";;
 esac
 
-# 2) Speicher prüfen (weich)
+# 2) Check storage (soft)
 AVAIL=$(df -k "$HOME" 2>/dev/null | awk 'NR==2{print $4}')
-if [ -n "${AVAIL:-}" ] && [ "$AVAIL" -lt 20480 ]; then say "WARNUNG: wenig freier Speicher (<20MB)"; fi
+if [ -n "${AVAIL:-}" ] && [ "$AVAIL" -lt 20480 ]; then say "WARNING: low free storage (<20MB)"; fi
 
-# 3) Dateien kopieren (idempotent)
+# 3) Copy files (idempotent)
 mkdir -p "$APP_DIR"
 for d in src web demo scripts tests docs; do
   [ -d "$SRC/$d" ] || continue
@@ -38,23 +38,23 @@ for f in synth-app.yaml config.example.json README.md BLUEPRINT.md SECURITY.md C
   [ -f "$SRC/$f" ] && cp "$SRC/$f" "$APP_DIR/"
 done
 chmod +x "$APP_DIR/scripts/synth-control" 2>/dev/null || true
-say "installiert: $APP_DIR"
+say "installed: $APP_DIR"
 
-# 4) CLI verlinken
+# 4) Link CLI
 mkdir -p "$BIN_DIR"
 ln -sf "$APP_DIR/scripts/synth-control" "$BIN_DIR/synth-control"
 say "CLI     : $BIN_DIR/synth-control"
-case ":$PATH:" in *":$BIN_DIR:"*) :;; *) say "HINWEIS: $BIN_DIR ist nicht im PATH. Ergänze es in ~/.bashrc";; esac
+case ":$PATH:" in *":$BIN_DIR:"*) :;; *) say "NOTE: $BIN_DIR is not in PATH. Add it in ~/.bashrc";; esac
 
-# 5) Syntax-Check
-node -e "require('$APP_DIR/src/control-server.js')" >/dev/null 2>&1 && say "syntax  : OK" || { echo "FEHLER: Server-Syntax"; exit 1; }
+# 5) Syntax check
+node -e "require('$APP_DIR/src/control-server.js')" >/dev/null 2>&1 && say "syntax  : OK" || { echo "ERROR: server syntax"; exit 1; }
 
 echo "------------------------------------------------------------"
 if [ "$START" = 1 ]; then
   "$APP_DIR/scripts/synth-control" start
 else
-  echo " Nächste Schritte:"
-  echo "   synth-control start      # Dienst starten"
-  echo "   Browser: http://127.0.0.1:4900/   (Ersteinrichtung)"
+  echo " Next steps:"
+  echo "   synth-control start      # start the service"
+  echo "   Browser: http://127.0.0.1:4900/   (first-time setup)"
 fi
 echo "============================================================"

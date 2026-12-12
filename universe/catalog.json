@@ -3,87 +3,87 @@
   "universe": "SYNTH.UNIVERSE",
   "tagline": "Build your own mobile infrastructure.",
   "domain": "synthtechlabs.com",
-  "updated": "2026-12-09",
+  "updated": "2026-12-11",
   "defaults": { "bind": "127.0.0.1", "base": "~/synth/apps", "api": "/api/v1", "portSeriesBase": 4910, "controlPort": 4900 },
   "categories": {
-    "control": "Steuerung & Kern",
-    "ai": "KI & Assistenz",
-    "media": "Medien & Content",
-    "ops": "Betrieb & Automatisierung",
+    "control": "Control & Core",
+    "ai": "AI & Assistance",
+    "media": "Media & Content",
+    "ops": "Operations & Automation",
     "business": "Business & Commerce"
   },
   "apps": [
     {
       "slug": "control", "name": "SYNTH.CONTROL", "port": 4900, "fixedPort": true, "core": true, "category": "control",
-      "tagline": "Das Kontrollzentrum — installiert, startet und verwaltet alle Tools.",
-      "summary": "Universe-Launcher mit festem Port 4900: Katalog, Ein-Tipp-Installation, Entfernen, Port-Einstellungen und Design-Umschalter (SYNTH-Architekt ⇄ Jarvis).",
+      "tagline": "The control center — installs, starts and manages all tools.",
+      "summary": "Universe launcher on fixed port 4900: catalog, one-tap install, removal, port settings and a design switch (SYNTH-Architekt ⇄ Jarvis).",
       "status": "beta", "risk": "normal", "repo": "synth-control", "icon": "🛰️", "order": 1
     },
     {
       "slug": "backup", "name": "SYNTH.BACKUP", "seriesIndex": 0, "port": 4910, "category": "ops",
-      "tagline": "Sichern, prüfen, wiederherstellen — ohne Datenverlust.",
-      "summary": "Lokale tar.gz-Backups mit SHA256-Manifest und Retention. Restore immer in ein separates Verzeichnis, nie überschreibend. Kein Lösch-Sync.",
+      "tagline": "Back up, verify, restore — without data loss.",
+      "summary": "Local tar.gz backups with SHA256 manifest and retention. Restore always into a separate directory, never overwriting. No delete-sync.",
       "status": "beta", "risk": "normal", "repo": "synth-backup", "icon": "💾", "order": 2
     },
     {
       "slug": "gemini-gateway", "name": "SYNTH.GEMINI GATEWAY", "seriesIndex": 1, "port": 4911, "category": "ai",
-      "tagline": "Ein sicheres Tor zur Gemini-CLI.",
-      "summary": "Job-Queue vor die lokal installierte Gemini-CLI (read-only Plan-Modus), 429-Cooldown, Token-geschützt. Speichert keine Keys.",
+      "tagline": "A safe gateway to the Gemini CLI.",
+      "summary": "A job queue in front of the locally installed Gemini CLI (read-only plan mode), 429 cooldown, token-protected. Stores no keys.",
       "status": "beta", "risk": "normal", "repo": "synth-gemini-gateway", "icon": "✨", "order": 3
     },
     {
       "slug": "appbuilder", "name": "SYNTH.APPBUILDER", "seriesIndex": 2, "port": 4912, "category": "ai",
-      "tagline": "Aus einer Idee eine Android-App — geführt und lokal.",
-      "summary": "Generiert App-Gerüste und APK-Baupläne aus Vorlagen. Keine Keystores im Blueprint (Signing bleibt lokal).",
+      "tagline": "Turn an idea into an Android app — guided and local.",
+      "summary": "Generates app scaffolds and APK build plans from templates. No keystores in the blueprint (signing stays local).",
       "status": "beta", "risk": "normal", "repo": "synth-appbuilder", "icon": "🧱", "order": 4
     },
     {
       "slug": "tasker-bridge", "name": "SYNTH.TASKER BRIDGE", "seriesIndex": 3, "port": 4913, "category": "ops",
-      "tagline": "Android & Tasker sprechen mit dem Universum.",
-      "summary": "Brücke zwischen Tasker/Android-Intents und den SYNTH-Diensten: Broadcasts (Allowlist), Import-Ordner, Boot-Hooks.",
+      "tagline": "Android & Tasker talk to the universe.",
+      "summary": "A bridge between Tasker/Android intents and the SYNTH services: broadcasts (allowlist), import folder, boot hooks.",
       "status": "beta", "risk": "normal", "repo": "synth-tasker-bridge", "icon": "🔗", "order": 5
     },
     {
       "slug": "health", "name": "SYNTH.HEALTH", "seriesIndex": 4, "port": 4914, "category": "ops",
-      "tagline": "Wächter über alle Dienste.",
-      "summary": "Health-Checks und Watchdog für die Universe-Dienste: pingt Endpunkte, erkennt Ausfälle, meldet optional per Tasker-Broadcast.",
+      "tagline": "A watchdog over all services.",
+      "summary": "Health checks and a watchdog for the universe services: pings endpoints, detects outages, optionally alerts via Tasker broadcast.",
       "status": "beta", "risk": "normal", "repo": "synth-health", "icon": "❤️‍🩹", "order": 6
     },
     {
       "slug": "subtitles", "name": "SYNTH.SUBTITLES", "seriesIndex": 5, "port": 4915, "category": "media",
-      "tagline": "Untertitel & Übersetzung für deine Clips.",
-      "summary": "Transkribiert und übersetzt Videos zu SRT/VTT. Nutzt lokale/CLI-Backends; keine Mediendaten im Repo (nur neutrale Demo).",
+      "tagline": "Subtitles & translation for your clips.",
+      "summary": "Transcribes and translates videos to SRT/VTT. Uses local/CLI backends; no media data in the repo (neutral demo only).",
       "status": "beta", "risk": "normal", "repo": "synth-subtitles", "icon": "💬", "order": 7
     },
     {
       "slug": "multi-short", "name": "SYNTH.MULTI-SHORT", "seriesIndex": 6, "port": 4916, "category": "media",
-      "tagline": "Ein Clip, viele Shorts — automatisch geplant.",
-      "summary": "Plant mehrere Shorts aus Quellmaterial (Schnitt-Liste, Job-Queue, ffmpeg-Befehlsvorschau). Rendering optional; Demo-sicher.",
+      "tagline": "One clip, many shorts — planned automatically.",
+      "summary": "Plans multiple shorts from source material (cut list, job queue, ffmpeg command preview). Rendering optional; demo-safe.",
       "status": "beta", "risk": "normal", "repo": "synth-multi-short", "icon": "🎬", "order": 8
     },
     {
       "slug": "voice-pro", "name": "SYNTH.VOICE PRO", "seriesIndex": 7, "port": 4917, "category": "ai",
-      "tagline": "Text wird Stimme.",
-      "summary": "TTS-Gateway mit Job-Queue. Externe TTS-Backends optional und nur über vom Nutzer gesetzte Keys; Blueprint speichert keine Keys.",
+      "tagline": "Text becomes voice.",
+      "summary": "TTS gateway with a job queue. External TTS backends optional and only via user-supplied keys; the blueprint stores no keys.",
       "status": "beta", "risk": "normal", "repo": "synth-voice-pro", "icon": "🗣️", "order": 9
     },
     {
       "slug": "paypal-sync", "name": "SYNTH.PAYPAL SYNC", "seriesIndex": 8, "port": 4918, "category": "business",
-      "tagline": "Zahlungen und Shop im Gleichtakt.",
-      "summary": "Referenz-Abgleich PayPal ↔ Shopify mit NEUTRALEN Demo-Daten; echte Kundendaten entfernt. Schreibende Aktionen nur mit Bestätigung.",
-      "status": "beta", "risk": "sensibel", "repo": "synth-paypal-sync", "icon": "💳", "order": 10
+      "tagline": "Payments and shop in lockstep.",
+      "summary": "Tracking sync Shopify → PayPal (Add Tracking) with a setup wizard. Demo mode without network; live mode with your own keys. Write actions only after confirmation.",
+      "status": "beta", "risk": "sensitive", "repo": "synth-paypal-sync", "icon": "💳", "order": 10
     },
     {
       "slug": "mailer", "name": "SYNTH.MAILER", "seriesIndex": 9, "port": 4919, "category": "business",
-      "tagline": "Serienmails, sauber und bestätigt.",
-      "summary": "Vorlagen-basierter Mail-Versand. Blueprint ohne Empfängerlisten/Kundendaten; Senden ist Dry-Run und bestätigungspflichtig.",
-      "status": "beta", "risk": "sensibel", "repo": "synth-mailer", "icon": "✉️", "order": 11
+      "tagline": "Bulk mail, clean and confirmed.",
+      "summary": "Template-based mail sending. Blueprint without recipient lists/customer data; sending is dry-run and requires confirmation.",
+      "status": "beta", "risk": "sensitive", "repo": "synth-mailer", "icon": "✉️", "order": 11
     },
     {
       "slug": "studio", "name": "SYNTH.STUDIO", "seriesIndex": 10, "port": 4920, "category": "media",
-      "tagline": "Dein Content-Studio auf dem Gerät.",
-      "summary": "Content-Produktion (Assets, Jobs, Pläne) mit NEUTRALEN Demo-Inhalten; sensible Inhalte entfernt.",
-      "status": "beta", "risk": "sensibel", "repo": "synth-studio", "icon": "🎨", "order": 12
+      "tagline": "Your content studio on the device.",
+      "summary": "Content production (assets, jobs, plans) with NEUTRAL demo content; sensitive content removed.",
+      "status": "beta", "risk": "sensitive", "repo": "synth-studio", "icon": "🎨", "order": 12
     }
   ]
 }

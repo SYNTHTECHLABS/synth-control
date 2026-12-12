@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SYNTH.CONTROL · Einrichtung</title>
+<title>SYNTH.CONTROL · Setup</title>
 <link rel="icon" href="/web/assets/logo.jpg">
 <link rel="apple-touch-icon" href="/web/assets/logo.jpg">
 <style>
@@ -32,37 +32,37 @@ code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}
 <div class="wrap">
   <div class="logo"><img src="/web/assets/logo.jpg" alt="SYNTH Logo"></div>
   <h1>SYNTH.CONTROL</h1>
-  <div class="sub">Android Control Center · Ersteinrichtung</div>
+  <div class="sub">Android Control Center · First-time setup</div>
 
   <div id="form">
     <div class="card">
-      <div class="step">Schritt 1 · Port</div>
-      <p style="font-size:14px;color:var(--muted)">Auf welchem lokalen Port soll das Control-Center laufen? Bindung ist immer <code>127.0.0.1</code> (nur dein Gerät).</p>
+      <div class="step">Step 1 · Port</div>
+      <p style="font-size:14px;color:var(--muted)">Which local port should the Control Center run on? Binding is always <code>127.0.0.1</code> (your device only).</p>
       <label for="port">Port</label>
-      <input type="number" id="port" value="3030" min="1024" max="65535">
-      <div class="row"><input type="checkbox" id="demo" checked><label for="demo" style="margin:0">Zwei neutrale Demo-Dienste anlegen (empfohlen zum Testen)</label></div>
+      <input type="number" id="port" value="4900" min="1024" max="65535">
+      <div class="row"><input type="checkbox" id="demo" checked><label for="demo" style="margin:0">Create two neutral demo services (recommended for testing)</label></div>
     </div>
     <div class="card">
-      <div class="step">Schritt 2 · Bridge-Suchordner</div>
-      <p style="font-size:14px;color:var(--muted)">Ordner, die der Bridge-Connector nach Diensten durchsucht (einer pro Zeile). Leer = Standard <code>~/synth/apps</code>.</p>
-      <label for="roots">Suchordner</label>
+      <div class="step">Step 2 · Bridge search folders</div>
+      <p style="font-size:14px;color:var(--muted)">Folders the Bridge connector scans for services (one per line). Empty = default <code>~/synth/apps</code>.</p>
+      <label for="roots">Search folders</label>
       <textarea id="roots" placeholder="~/synth/apps&#10;~/synthlog-core" style="width:100%;min-height:72px;background:#050b09;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font-size:14px;font-family:ui-monospace,monospace"></textarea>
     </div>
     <div class="card">
-      <div class="step">Schritt 3 · Abschluss</div>
-      <p style="font-size:14px;color:var(--muted)">Beim Abschluss wird ein <b>Zugriffs-Token</b> erzeugt. Es schützt alle verändernden Aktionen (Start/Stop). Bewahre es sicher auf.</p>
-      <button class="btn" id="go">Einrichtung abschließen</button>
+      <div class="step">Step 3 · Finish</div>
+      <p style="font-size:14px;color:var(--muted)">On finishing, an <b>access token</b> is generated. It protects all mutating actions (start/stop). Keep it safe.</p>
+      <button class="btn" id="go">Finish setup</button>
     </div>
   </div>
 
   <div id="done" class="hidden">
     <div class="card">
-      <div class="step ok">✓ Fertig</div>
-      <h1 style="font-size:18px">Einrichtung abgeschlossen</h1>
-      <p style="font-size:14px;color:var(--muted)">Dein Zugriffs-Token:</p>
+      <div class="step ok">✓ Done</div>
+      <h1 style="font-size:18px">Setup complete</h1>
+      <p style="font-size:14px;color:var(--muted)">Your access token:</p>
       <div class="tok" id="tok"></div>
-      <div class="warn">Dieses Token wird jetzt in diesem Browser gespeichert, damit das Dashboard es nutzen kann. Notiere es dir zusätzlich — es wird nicht erneut angezeigt.</div>
-      <button class="btn" id="toDash">Zum Dashboard</button>
+      <div class="warn">This token is now stored in this browser so the dashboard can use it. Note it down as well — it will not be shown again.</div>
+      <button class="btn" id="toDash">Go to dashboard</button>
     </div>
   </div>
 </div>
@@ -73,16 +73,16 @@ $('go').onclick=function(){
   fetch('/api/v1/setup',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({port:Number($('port').value),installDemo:$('demo').checked,discoverRoots:$('roots').value.split('\n').map(function(s){return s.trim()}).filter(Boolean)})})
   .then(function(r){return r.json()}).then(function(d){
-    if(!d.ok){$('go').disabled=false;$('go').textContent='Einrichtung abschließen';alert(d.message||'Fehler');return}
+    if(!d.ok){$('go').disabled=false;$('go').textContent='Finish setup';alert(d.message||'Error');return}
     try{localStorage.setItem('synth_control_token',d.token)}catch(e){}
     try{localStorage.setItem('synth_control_port',String(d.port))}catch(e){}
     $('tok').textContent=d.token;
     $('form').classList.add('hidden');$('done').classList.remove('hidden');
     $('toDash').onclick=function(){
-      // Falls Port geändert wurde, muss der Server neu gestartet werden; Hinweis geben
+      // If the port changed, the server must be restarted; point the browser at the new port
       location.href='http://127.0.0.1:'+d.port+'/';
     };
-  }).catch(function(){$('go').disabled=false;$('go').textContent='Einrichtung abschließen';alert('Verbindungsfehler')});
+  }).catch(function(){$('go').disabled=false;$('go').textContent='Finish setup';alert('Connection error')});
 };
 </script>
 </body>

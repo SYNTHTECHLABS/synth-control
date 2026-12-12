@@ -25,7 +25,7 @@ const APP = 'SYNTH.CONTROL';
 const VERSION = '0.4.0';
 const SCHEMA = 'synth-control-registry/2';
 
-// ---- Pfade (Blueprint 3.3) ----
+// ---- Paths (Blueprint 3.3) ----
 const HOME = os.homedir();
 const CONFIG_DIR = process.env.SYNTH_CONTROL_CONFIG_DIR || path.join(HOME, '.config', 'synth', 'control');
 const DATA_DIR = process.env.SYNTH_CONTROL_DATA_DIR || path.join(HOME, '.local', 'share', 'synth', 'control');
@@ -58,13 +58,13 @@ function saveConfig(cfg) { writeJson(CONFIG_FILE, cfg, 0o600); }
 function makeToken() { return crypto.randomBytes(24).toString('hex'); }
 function currentRoots() { const c = loadConfig() || {}; return (Array.isArray(c.discoverRoots) && c.discoverRoots.length) ? c.discoverRoots : discover.DEFAULT_ROOTS; }
 
-// ---- Universe-Launcher: Katalog + Installation von Blueprint-Bundles ----
+// ---- Universe launcher: catalog + installation of blueprint bundles ----
 const UNIVERSE_FILE = path.join(__dirname, '..', 'universe', 'catalog.json');
 function loadCatalog() { return readJson(UNIVERSE_FILE, { apps: [] }); }
 function universeBase() { const c = loadConfig() || {}; return expandHome(c.universeBase || '~/synth/apps'); }
 function universeSource() { const c = loadConfig() || {}; return c.universeSource ? expandHome(c.universeSource) : path.join(__dirname, '..', '..'); }
 function portSeriesBase() { const c = loadConfig() || {}; const cat = loadCatalog(); return Number(c.portSeriesBase || (cat.defaults && cat.defaults.portSeriesBase) || 4910); }
-// Port-Auflösung: fixe Apps (CONTROL) behalten ihren Port; sonst User-Override > Serien-Basis+Index > Katalog-Default.
+// Port resolution: fixed apps (CONTROL) keep their port; otherwise user override > series base+index > catalog default.
 function resolvedPort(a) {
   if (a.fixedPort) return Number(a.port);
   const c = loadConfig() || {};
@@ -73,7 +73,7 @@ function resolvedPort(a) {
   if (typeof a.seriesIndex === 'number') return portSeriesBase() + a.seriesIndex;
   return Number(a.port);
 }
-// Pfad zur app-eigenen Config (Kit-Konvention) + Env-Variablenname fürs Kit.
+// Path to the app's own config (kit convention) + env variable name for the kit.
 function appConfigFile(slug) { return path.join(HOME, '.config', 'synth', slug, 'config.json'); }
 function appPortEnv(slug) { return 'SYNTH_' + slug.toUpperCase().replace(/[^A-Z0-9]/g, '_') + '_PORT'; }
 async function universeState() {
@@ -127,7 +127,7 @@ function pidAlive(pid) {
   try { process.kill(Number(pid), 0); return true; } catch (e) { return e.code === 'EPERM'; }
 }
 
-// ---- Service-Validierung (Registry darf keinen Shell-String enthalten) ----
+// ---- Service validation (registry must not contain a shell string) ----
 function expandHome(p) {
   if (typeof p !== 'string') return p;
   if (p === '~') return HOME;
@@ -137,17 +137,17 @@ function expandHome(p) {
 function validateService(s) {
   const errs = [];
   if (!s || typeof s !== 'object') return ['Service ist kein Objekt'];
-  if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/.test(String(s.id || ''))) errs.push('Ungültige id');
-  if (!s.name) errs.push('name fehlt');
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/.test(String(s.id || ''))) errs.push('Invalid id');
+  if (!s.name) errs.push('name missing');
   if (!Array.isArray(s.start) || s.start.length < 1 || s.start.some(x => typeof x !== 'string'))
     errs.push('start muss eine argv-Liste (string[]) sein — kein Shell-String');
   if (s.stop != null && (!Array.isArray(s.stop) || s.stop.some(x => typeof x !== 'string')))
     errs.push('stop muss null oder eine argv-Liste sein');
-  if (s.port != null && !(Number.isInteger(s.port) && s.port > 0 && s.port < 65536)) errs.push('port ungültig');
+  if (s.port != null && !(Number.isInteger(s.port) && s.port > 0 && s.port < 65536)) errs.push('port invalid');
   return errs;
 }
 
-// ---- Port-Probe (erkennt fremden Dienst am selben Port) ----
+// ---- Port probe (detects a foreign service on the same port) ----
 function probePort(port, timeoutMs) {
   return new Promise(resolve => {
     if (!port) return resolve({ up: false, httpStatus: 0 });
@@ -167,7 +167,7 @@ async function serviceStatus(s) {
   if (s.port) port = await probePort(s.port);
   let state = 'stopped';
   if (alive) state = 'running';
-  else if (port && port.up) state = 'foreign-on-port'; // etwas anderes hält den Port
+  else if (port && port.up) state = 'foreign-on-port'; // something else holds the port
   return {
     id: s.id, name: s.name, state,
     pid: alive ? pid : null,
@@ -187,18 +187,18 @@ async function allStatus() {
   return { app: APP, version: VERSION, time: nowIso(), services: out };
 }
 
-// ---- Start / Stop (gehärtet: argv-spawn, kein Shell) ----
+// ---- Start / Stop (hardened: argv spawn, no shell) ----
 async function startService(s) {
   const pid = pidOf(s.id);
-  if (pidAlive(pid)) return { ok: true, message: 'bereits aktiv', pid };
+  if (pidAlive(pid)) return { ok: true, message: 'already active', pid };
 
-  // fremden Dienst am Port nicht übernehmen
+  // do not adopt a foreign service on the port
   if (s.port) {
     const p = await probePort(s.port);
-    if (p.up) throw new Error('Port ' + s.port + ' antwortet bereits. Prozesszuordnung vor einem weiteren Start prüfen.');
+    if (p.up) throw new Error('Port ' + s.port + ' already responds. Check process assignment before starting again.');
   }
   const errs = validateService(s);
-  if (errs.length) throw new Error('Service ungültig: ' + errs.join('; '));
+  if (errs.length) throw new Error('Service invalid: ' + errs.join('; '));
 
   const cwd = s.cwd && fs.existsSync(expandHome(s.cwd)) ? expandHome(s.cwd) : HOME;
   const logFile = path.join(LOG_DIR, s.id + '.log');
@@ -217,13 +217,13 @@ async function startService(s) {
 
 async function stopService(s) {
   const pid = pidOf(s.id);
-  if (!pidAlive(pid)) { clearPid(s.id); return { ok: true, message: 'war nicht aktiv' }; }
+  if (!pidAlive(pid)) { clearPid(s.id); return { ok: true, message: 'was not active' }; }
   try { process.kill(pid, 'SIGTERM'); } catch (e) {}
   // kurze Nachfrist, dann SIGKILL
   await new Promise(r => setTimeout(r, 900));
   if (pidAlive(pid)) { try { process.kill(pid, 'SIGKILL'); } catch (e) {} }
   clearPid(s.id);
-  return { ok: true, message: 'gestoppt' };
+  return { ok: true, message: 'stopped' };
 }
 
 // ---- HTTP-Hilfen ----
@@ -237,7 +237,7 @@ function sendFile(res, file, type) {
     const buf = fs.readFileSync(file);
     res.writeHead(200, { 'content-type': type, 'cache-control': 'no-store', 'x-frame-options': 'DENY', 'x-content-type-options': 'nosniff' });
     res.end(buf);
-  } catch (e) { json(res, 404, { ok: false, message: 'nicht gefunden' }); }
+  } catch (e) { json(res, 404, { ok: false, message: 'not found' }); }
 }
 function readBody(req) {
   return new Promise((resolve) => {
@@ -292,31 +292,31 @@ function startServer() {
       if (method === 'GET' && (p === '/' || p === '/setup'))
         return sendFile(res, path.join(WEB_DIR, 'setup.html'), 'text/html; charset=utf-8');
       if (method === 'POST' && p === '/api/v1/setup') {
-        if (!originOk(req, PORT)) return json(res, 403, { ok: false, message: 'Origin abgelehnt' });
+        if (!originOk(req, PORT)) return json(res, 403, { ok: false, message: 'Origin rejected' });
         const body = await readBody(req);
-        if (!body) return json(res, 400, { ok: false, message: 'ungültiger Body' });
+        if (!body) return json(res, 400, { ok: false, message: 'invalid body' });
         const token = makeToken();
         const newCfg = { schema: 'synth-control-config/1', port: Number(body.port) || PORT, bind: '127.0.0.1', token, created: nowIso() };
         if (Array.isArray(body.discoverRoots) && body.discoverRoots.length) newCfg.discoverRoots = body.discoverRoots.filter(x => typeof x === 'string').slice(0, 20);
         saveConfig(newCfg);
-        // Demo-Dienste anlegen, falls gewünscht und Registry leer
+        // create demo services if requested and the registry is empty
         const reg = loadRegistry();
         if (body.installDemo && reg.services.length === 0) {
           reg.services = demoServices();
           saveRegistry(reg);
         }
-        return json(res, 200, { ok: true, token, port: newCfg.port, message: 'Einrichtung abgeschlossen. Token sicher aufbewahren.' });
+        return json(res, 200, { ok: true, token, port: newCfg.port, message: 'Setup complete. Keep the token safe.' });
       }
       if (p.startsWith('/web/')) return serveAsset(res, p);
-      return json(res, 503, { ok: false, message: 'Setup erforderlich. Öffne / im Browser.' });
+      return json(res, 503, { ok: false, message: 'Setup required. Open / in the browser.' });
     }
 
     // ---- Normalbetrieb ----
     const needsAuth = (method !== 'GET');
     if (needsAuth) {
-      if (!originOk(req, PORT)) return json(res, 403, { ok: false, message: 'Origin abgelehnt' });
+      if (!originOk(req, PORT)) return json(res, 403, { ok: false, message: 'Origin rejected' });
       const tok = req.headers['x-synth-token'] || u.searchParams.get('token');
-      if (!tokenOk(tok, cfg.token)) return json(res, 401, { ok: false, message: 'Token fehlt oder falsch' });
+      if (!tokenOk(tok, cfg.token)) return json(res, 401, { ok: false, message: 'Token missing or wrong' });
     }
 
     if (method === 'GET' && p === '/') return sendFile(res, path.join(WEB_DIR, 'dashboard.html'), 'text/html; charset=utf-8');
@@ -336,14 +336,14 @@ function startServer() {
       return json(res, 200, { ok: true, count: reg.services.length });
     }
 
-    // ---- Config (Discovery-Wurzeln) ----
+    // ---- Config (discovery roots) ----
     if (method === 'GET' && p === '/api/v1/config') {
       const c = loadConfig() || {};
       return json(res, 200, { ok: true, port: c.port, discoverRoots: currentRoots(), universeBase: universeBase(), universeSource: universeSource(), portSeriesBase: portSeriesBase(), appPorts: c.appPorts || {} });
     }
     if (method === 'POST' && p === '/api/v1/config') {
       const body = await readBody(req);
-      if (!body) return json(res, 400, { ok: false, message: 'ungültiger Body' });
+      if (!body) return json(res, 400, { ok: false, message: 'invalid body' });
       const c = loadConfig() || {};
       if (Array.isArray(body.discoverRoots)) c.discoverRoots = body.discoverRoots.filter(x => typeof x === 'string' && x.trim()).slice(0, 20);
       if (typeof body.universeBase === 'string' && body.universeBase.trim()) c.universeBase = body.universeBase.trim();
@@ -368,11 +368,11 @@ function startServer() {
       const slug = body && body.slug;
       const cat = loadCatalog();
       const a = (cat.apps || []).find(x => x.slug === slug);
-      if (!a) return json(res, 404, { ok: false, message: 'App unbekannt' });
+      if (!a) return json(res, 404, { ok: false, message: 'App unknown' });
       if (a.status === 'concept') return json(res, 400, { ok: false, message: 'Konzept-App — keine Installation' });
       const dir = path.join(universeSource(), a.repo);
       const script = path.join(dir, 'install.sh');
-      if (!fs.existsSync(script)) return json(res, 404, { ok: false, message: 'Installer nicht gefunden (' + a.repo + ')' });
+      if (!fs.existsSync(script)) return json(res, 404, { ok: false, message: 'Installer not found (' + a.repo + ')' });
       const out = await runInstall(script, dir);
       return json(res, out.code === 0 ? 200 : 500, { ok: out.code === 0, slug, code: out.code, output: out.text });
     }
@@ -381,14 +381,14 @@ function startServer() {
       const slug = body && body.slug;
       const cat = loadCatalog();
       const a = (cat.apps || []).find(x => x.slug === slug);
-      if (!a) return json(res, 404, { ok: false, message: 'App unbekannt' });
-      if (a.core) return json(res, 400, { ok: false, message: 'CONTROL läuft bereits (Kern)' });
+      if (!a) return json(res, 404, { ok: false, message: 'App unknown' });
+      if (a.core) return json(res, 400, { ok: false, message: 'CONTROL already running (core)' });
       const port = resolvedPort(a);
       const dir = path.join(universeBase(), slug);
       const cli = path.join(dir, 'scripts', 'synth-' + slug);
-      if (!fs.existsSync(cli)) return json(res, 404, { ok: false, message: 'nicht installiert' });
-      { const pr = await probePort(port, 350); if (pr && pr.up) return json(res, 200, { ok: true, running: true, port, message: 'läuft bereits auf :' + port }); }
-      // Port verbindlich vorgeben: in die App-Config schreiben (Kit bevorzugt config.port) + Env als Absicherung.
+      if (!fs.existsSync(cli)) return json(res, 404, { ok: false, message: 'not installed' });
+      { const pr = await probePort(port, 350); if (pr && pr.up) return json(res, 200, { ok: true, running: true, port, message: 'already running on :' + port }); }
+      // Force the port: write it into the app config (kit prefers config.port) + env as a safeguard.
       try {
         const cf = appConfigFile(slug);
         fs.mkdirSync(path.dirname(cf), { recursive: true });
@@ -406,26 +406,26 @@ function startServer() {
       const slug = body && body.slug;
       const cat = loadCatalog();
       const a = (cat.apps || []).find(x => x.slug === slug);
-      if (!a) return json(res, 404, { ok: false, message: 'App unbekannt' });
-      if (a.core) return json(res, 400, { ok: false, message: 'CONTROL kann sich nicht selbst stoppen' });
+      if (!a) return json(res, 404, { ok: false, message: 'App unknown' });
+      if (a.core) return json(res, 400, { ok: false, message: 'CONTROL cannot stop itself' });
       const dir = path.join(universeBase(), slug);
       const cli = path.join(dir, 'scripts', 'synth-' + slug);
-      if (!fs.existsSync(cli)) return json(res, 404, { ok: false, message: 'nicht installiert' });
+      if (!fs.existsSync(cli)) return json(res, 404, { ok: false, message: 'not installed' });
       const out = await runInstall(cli, dir, ['stop']);
-      return json(res, 200, { ok: true, slug, message: 'Stop ausgeführt', output: out.text.slice(-2000) });
+      return json(res, 200, { ok: true, slug, message: 'Stop executed', output: out.text.slice(-2000) });
     }
     if (method === 'POST' && p === '/api/v1/universe/uninstall') {
       const body = await readBody(req);
       const slug = body && body.slug;
       const cat = loadCatalog();
       const a = (cat.apps || []).find(x => x.slug === slug);
-      if (!a) return json(res, 404, { ok: false, message: 'App unbekannt' });
-      if (a.core) return json(res, 400, { ok: false, message: 'CONTROL kann sich nicht selbst entfernen' });
+      if (!a) return json(res, 404, { ok: false, message: 'App unknown' });
+      if (a.core) return json(res, 400, { ok: false, message: 'CONTROL cannot remove itself' });
       const dir = path.join(universeBase(), slug);
-      if (!fs.existsSync(dir)) return json(res, 404, { ok: false, message: 'nicht installiert' });
+      if (!fs.existsSync(dir)) return json(res, 404, { ok: false, message: 'not installed' });
       const script = path.join(dir, 'uninstall.sh');
       // uninstall.sh entfernt nur den Code (App-Dir + CLI-Symlink); Nutzerdaten (~/.config, ~/.local/share) bleiben erhalten.
-      if (!fs.existsSync(script)) return json(res, 404, { ok: false, message: 'Uninstaller nicht gefunden' });
+      if (!fs.existsSync(script)) return json(res, 404, { ok: false, message: 'Uninstaller not found' });
       const out = await runInstall(script, dir, []); // ohne --purge → Nutzerdaten bleiben erhalten
       return json(res, out.code === 0 ? 200 : 500, { ok: out.code === 0, slug, code: out.code, output: out.text });
     }
@@ -445,9 +445,9 @@ function startServer() {
       const added = [], skipped = [];
       for (const id of body.ids) {
         const prop = byId.get(id);
-        if (!prop) { skipped.push({ id, reason: 'nicht gefunden' }); continue; }
-        if (have.has(id)) { skipped.push({ id, reason: 'bereits vorhanden' }); continue; }
-        const svc = { id: prop.id, name: prop.name, type: 'service', port: prop.port || null, cwd: prop.cwd, start: prop.start, stop: null, autostart: 'manual', risk: 'normal', confirm: false, note: 'Importiert via Bridge (' + prop.source + ')' };
+        if (!prop) { skipped.push({ id, reason: 'not found' }); continue; }
+        if (have.has(id)) { skipped.push({ id, reason: 'already present' }); continue; }
+        const svc = { id: prop.id, name: prop.name, type: 'service', port: prop.port || null, cwd: prop.cwd, start: prop.start, stop: null, autostart: 'manual', risk: 'normal', confirm: false, note: 'Imported via Bridge (' + prop.source + ')' };
         const errs = validateService(svc);
         if (errs.length) { skipped.push({ id, reason: errs.join('; ') }); continue; }
         reg.services.push(svc); have.add(id); added.push(id);
@@ -461,7 +461,7 @@ function startServer() {
     if (method === 'POST' && m) {
       const reg = loadRegistry();
       const s = reg.services.find(x => x.id === m[1]);
-      if (!s) return json(res, 404, { ok: false, message: 'Dienst unbekannt' });
+      if (!s) return json(res, 404, { ok: false, message: 'Service unknown' });
       try {
         if (m[2] === 'start') return json(res, 200, await startService(s));
         if (m[2] === 'stop') return json(res, 200, await stopService(s));
@@ -482,7 +482,7 @@ function startServer() {
 
     if (p.startsWith('/web/')) return serveAsset(res, p);
 
-    return json(res, 404, { ok: false, message: 'nicht gefunden' });
+    return json(res, 404, { ok: false, message: 'not found' });
   };
 
   http.createServer(handler).listen(PORT, HOST, () => {
@@ -491,7 +491,7 @@ function startServer() {
     console.log(' URL : http://127.0.0.1:' + PORT + '/');
     console.log(' DATA: ' + DATA_DIR);
     console.log('============================================================');
-    if (setupMode) console.log('Ersteinrichtung: im Browser öffnen.');
+    if (setupMode) console.log('First-time setup: open in the browser.');
   });
 }
 
@@ -503,7 +503,7 @@ function serveAsset(res, p) {
   sendFile(res, file, types[ext] || 'application/octet-stream');
 }
 
-// ---- Demo-Dienste (neutral, für MVP-Abnahme) ----
+// ---- Demo services (neutral, for the core flow) ----
 function demoServices() {
   const node = process.execPath;
   return [

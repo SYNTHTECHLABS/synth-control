@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# SYNTH.CONTROL — Lifecycle-CLI (Notfallzugang; ein gestopptes Webinterface startet sich nicht selbst)
-# Befehle: start | stop | restart | status | doctor | logs
+# SYNTH.CONTROL — Lifecycle CLI (emergency access; a stopped web interface cannot start itself)
+# Commands: start | stop | restart | status | doctor | logs
 set -u
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -16,33 +16,33 @@ port_from_config(){ node -e "try{console.log(require('$CONFIG_DIR/config.json').
 is_running(){ [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE" 2>/dev/null)" 2>/dev/null; }
 
 cmd_start(){
-  if is_running; then echo "Läuft bereits (PID $(cat "$PIDFILE"))."; return 0; fi
+  if is_running; then echo "Already running (PID $(cat "$PIDFILE"))."; return 0; fi
   setsid nohup node "$SERVER" >>"$LOG" 2>&1 < /dev/null &
   echo $! > "$PIDFILE"
   sleep 1 2>/dev/null || node -e "setTimeout(function(){},1200)" 2>/dev/null
-  if is_running; then echo "Gestartet (PID $(cat "$PIDFILE")) → http://127.0.0.1:$(port_from_config)/"; else echo "Start fehlgeschlagen, siehe $LOG"; return 1; fi
+  if is_running; then echo "Started (PID $(cat "$PIDFILE")) → http://127.0.0.1:$(port_from_config)/"; else echo "Start failed, see $LOG"; return 1; fi
 }
 cmd_stop(){
-  if ! is_running; then echo "War nicht aktiv."; rm -f "$PIDFILE"; return 0; fi
+  if ! is_running; then echo "Was not running."; rm -f "$PIDFILE"; return 0; fi
   local pid; pid="$(cat "$PIDFILE")"
   kill -TERM "$pid" 2>/dev/null
   for i in 1 2 3 4 5; do kill -0 "$pid" 2>/dev/null || break; sleep 1 2>/dev/null || true; done
   kill -0 "$pid" 2>/dev/null && kill -KILL "$pid" 2>/dev/null
-  rm -f "$PIDFILE"; echo "Gestoppt."
+  rm -f "$PIDFILE"; echo "Stopped."
 }
 cmd_status(){
   if is_running; then echo "RUNNING pid=$(cat "$PIDFILE") port=$(port_from_config)"; else echo "STOPPED"; fi
 }
 cmd_doctor(){
   echo "SYNTH.CONTROL doctor"
-  echo "  node    : $(command -v node || echo FEHLT) $(node -v 2>/dev/null)"
-  echo "  server  : $([ -f "$SERVER" ] && echo OK || echo FEHLT)"
-  echo "  config  : $([ -f "$CONFIG_DIR/config.json" ] && echo OK || echo '— (Setup nötig)')"
-  echo "  registry: $([ -f "$DATA_DIR/registry.json" ] && echo OK || echo '— (leer)')"
+  echo "  node    : $(command -v node || echo MISSING) $(node -v 2>/dev/null)"
+  echo "  server  : $([ -f "$SERVER" ] && echo OK || echo MISSING)"
+  echo "  config  : $([ -f "$CONFIG_DIR/config.json" ] && echo OK || echo '— (setup needed)')"
+  echo "  registry: $([ -f "$DATA_DIR/registry.json" ] && echo OK || echo '— (empty)')"
   echo "  port    : $(port_from_config)"
-  node -e "require('$SERVER')" >/dev/null 2>&1 && echo "  syntax  : OK" || echo "  syntax  : FEHLER"
+  node -e "require('$SERVER')" >/dev/null 2>&1 && echo "  syntax  : OK" || echo "  syntax  : ERROR"
 }
-cmd_logs(){ tail -n "${2:-60}" "$LOG" 2>/dev/null || echo "kein Log"; }
+cmd_logs(){ tail -n "${2:-60}" "$LOG" 2>/dev/null || echo "no log"; }
 
 case "${1:-}" in
   start) cmd_start;;
@@ -51,5 +51,5 @@ case "${1:-}" in
   status) cmd_status;;
   doctor) cmd_doctor;;
   logs) cmd_logs "$@";;
-  *) echo "Verwendung: synth-control {start|stop|restart|status|doctor|logs}"; exit 1;;
+  *) echo "Usage: synth-control {start|stop|restart|status|doctor|logs}"; exit 1;;
 esac

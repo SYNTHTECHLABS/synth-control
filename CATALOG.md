@@ -1,42 +1,42 @@
-# SYNTH.UNIVERSE — Katalog (in SYNTH.CONTROL)
+# SYNTH.UNIVERSE — Catalog (in SYNTH.CONTROL)
 
-**SYNTH.CONTROL ist das Flaggschiff und das Fundament.** Es ist der Launcher: Es installiert, startet, stoppt und entfernt alle Tools des SYNTH.UNIVERSE — und bringt den Katalog gleich mit. „SYNTH.UNIVERSE" ist der Projekt-/Markenname, **kein eigenes Programm und kein eigenes Repo**.
+**SYNTH.CONTROL is the flagship and the foundation.** It is the launcher: it installs, starts, stops and removes all tools of the SYNTH.UNIVERSE — and ships the catalog with it. "SYNTH.UNIVERSE" is the project/brand name, **not a separate program and not a separate repo**.
 
-Der Katalog ist die einzige Quelle unter [`universe/catalog.json`](universe/catalog.json) (Schema v2) und wird vom Dashboard direkt gelesen.
+The catalog is the single source at [`universe/catalog.json`](universe/catalog.json) (schema v2) and is read directly by the dashboard.
 
-## So nutzt man es
+## How to use it
 
-1. CONTROL läuft auf dem **festen Port 4900** → Browser `http://127.0.0.1:4900/` → Token einfügen.
-2. Tab **🚀 Universe** → Tool wählen → **Installieren** → **Starten** → **Öffnen**.
-3. Jedes Tool bekommt einen Port der **49xx-Serie** (Basis + Position, im Tab **⚙️ Einstellungen** frei definierbar, pro Tool überschreibbar).
-4. **Entfernen** löscht nur das Programm — Daten/Einstellungen bleiben.
+1. CONTROL runs on the **fixed port 4900** → browser `http://127.0.0.1:4900/` → paste the token.
+2. Tab **🚀 Universe** → pick a tool → **Install** → **Start** → **Open**.
+3. Each tool gets a port in the **49xx series** (base + position, freely definable in the **⚙️ Settings** tab, overridable per tool).
+4. **Remove** deletes only the program — data/settings stay.
 
-**Design:** Umschalter **SYNTH-Architekt** (Original-Look) ⇄ **Jarvis**.
+**Theme:** toggle **SYNTH-Architect** (original look) ⇄ **Jarvis**.
 
-## Der Katalog (12 Einträge)
+## The catalog (12 entries)
 
-| Tool | Port* | Kategorie | Was es macht | Status |
+| Tool | Port* | Category | What it does | Status |
 |---|---|---|---|---|
-| 🛰️ **SYNTH.CONTROL** | **4900 fix** | Steuerung | Fundament/Launcher: installieren/starten/stoppen/entfernen, Ports, Design | beta |
-| 💾 **SYNTH.BACKUP** | 4910 | Betrieb | tar.gz-Backups, SHA256, sicherer Restore ohne Datenverlust | beta |
-| ✨ **SYNTH.GEMINI GATEWAY** | 4911 | KI | Sicheres Tor zur Gemini-CLI (read-only Plan-Modus) | beta |
-| 🧱 **SYNTH.APPBUILDER** | 4912 | KI | App-Gerüste + APK-Baupläne aus Vorlagen (Signing bleibt lokal) | beta |
-| 🔗 **SYNTH.TASKER BRIDGE** | 4913 | Betrieb | Android/Tasker ↔ Universe: Broadcasts, Import-Ordner | beta |
-| ❤️‍🩹 **SYNTH.HEALTH** | 4914 | Betrieb | Watchdog über alle Dienste, Alarm via Tasker | beta |
-| 💬 **SYNTH.SUBTITLES** | 4915 | Medien | Untertitel/Übersetzung → SRT/VTT | beta |
-| 🎬 **SYNTH.MULTI-SHORT** | 4916 | Medien | Aus einem Clip mehrere Shorts planen | beta |
-| 🗣️ **SYNTH.VOICE PRO** | 4917 | KI | Text-zu-Sprache mit Job-Queue (keine Keys im Repo) | beta |
-| 💳 **SYNTH.PAYPAL SYNC** | 4918 | Business | PayPal ↔ Shopify Abgleich (Demo-Daten, Live confirm-gated) | beta · sensibel |
-| ✉️ **SYNTH.MAILER** | 4919 | Business | Vorlagen-Serienmails (Dry-Run; Senden bestätigungspflichtig) | beta · sensibel |
-| 🎨 **SYNTH.STUDIO** | 4920 | Medien | Content-Produktion (Assets/Jobs/Pläne, Demo-Inhalte) | beta · sensibel |
+| 🛰️ **SYNTH.CONTROL** | **4900 fixed** | Control | Foundation/launcher: install/start/stop/remove, ports, theme | beta |
+| 💾 **SYNTH.BACKUP** | 4910 | Operations | tar.gz backups, SHA256, safe restore without data loss | beta |
+| ✨ **SYNTH.GEMINI GATEWAY** | 4911 | AI | Secure gateway to the Gemini CLI (read-only plan mode) | beta |
+| 🧱 **SYNTH.APPBUILDER** | 4912 | AI | App scaffolds + APK build plans from templates (signing stays local) | beta |
+| 🔗 **SYNTH.TASKER BRIDGE** | 4913 | Operations | Android/Tasker ↔ Universe: broadcasts, import folder | beta |
+| ❤️‍🩹 **SYNTH.HEALTH** | 4914 | Operations | Watchdog across all services, alerts via Tasker | beta |
+| 💬 **SYNTH.SUBTITLES** | 4915 | Media | Subtitles/translation → SRT/VTT | beta |
+| 🎬 **SYNTH.MULTI-SHORT** | 4916 | Media | Plan multiple shorts from a single clip | beta |
+| 🗣️ **SYNTH.VOICE PRO** | 4917 | AI | Text-to-speech with a job queue (no keys in the repo) | beta |
+| 💳 **SYNTH.PAYPAL SYNC** | 4918 | Business | PayPal ↔ Shopify reconciliation (demo data, live confirm-gated) | beta · sensitive |
+| ✉️ **SYNTH.MAILER** | 4919 | Business | Template-based bulk mail (dry-run; sending requires confirmation) | beta · sensitive |
+| 🎨 **SYNTH.STUDIO** | 4920 | Media | Content production (assets/jobs/plans, demo content) | beta · sensitive |
 
-*Port = Standard der 49xx-Serie (Basis 4910 + Position). CONTROL bleibt immer 4900.
+*Port = default of the 49xx series (base 4910 + position). CONTROL always stays 4900.
 
-**Nicht im Store:** GUARD (entfernt) sowie die reinen Konzepte MESH und MOBILE DEVOPS (kein lauffähiger Kern).
+**Not in the store:** GUARD (removed) and the pure concepts MESH and MOBILE DEVOPS (no runnable core).
 
 ## Installation (CLI)
 
 ```bash
-bash install.sh        # installiert SYNTH.CONTROL
-synth-control start    # danach Browser: http://127.0.0.1:4900/
+bash install.sh        # installs SYNTH.CONTROL
+synth-control start    # then browser: http://127.0.0.1:4900/
 ```

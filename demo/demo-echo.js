@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Neutraler Demo-Dienst: Echo. Keine Abhängigkeiten.
+// Neutral demo service: echo. No dependencies.
 const http = require('http');
 const PORT = Number(process.env.PORT || 39002);
 http.createServer((req, res) => {

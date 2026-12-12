@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# SYNTH.CONTROL — Uninstall. Entfernt nur das Programm. Nutzerdaten bleiben standardmäßig erhalten.
+# SYNTH.CONTROL — Uninstall. Removes the program only. User data is kept by default.
 set -Eeuo pipefail
 APP_DIR="${SYNTH_CONTROL_APP_DIR:-$HOME/synth/apps/synth-control}"
 DATA_DIR="${SYNTH_CONTROL_DATA_DIR:-$HOME/.local/share/synth/control}"
@@ -11,14 +11,14 @@ PURGE=0
 [ -x "$APP_DIR/scripts/synth-control" ] && "$APP_DIR/scripts/synth-control" stop 2>/dev/null || true
 rm -f "$BIN"
 rm -rf "$APP_DIR"
-echo "Programm entfernt: $APP_DIR"
+echo "Program removed: $APP_DIR"
 
 if [ "$PURGE" = 1 ]; then
   rm -rf "$DATA_DIR" "$CONFIG_DIR"
-  echo "Nutzerdaten ENTFERNT (--purge): $DATA_DIR , $CONFIG_DIR"
+  echo "User data REMOVED (--purge): $DATA_DIR , $CONFIG_DIR"
 else
-  echo "Nutzerdaten behalten:"
+  echo "User data kept:"
   echo "  $DATA_DIR"
   echo "  $CONFIG_DIR"
-  echo "(Mit --purge auch diese löschen.)"
+  echo "(Use --purge to delete these too.)"
 fi

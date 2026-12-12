@@ -1,11 +1,11 @@
 'use strict';
 /*
  * SYNTH.CONTROL — Bridge-Connector / Discovery.
- * Durchsucht konfigurierte Wurzelverzeichnisse nach lauffähigen Diensten und
- * erzeugt VORSCHLÄGE für Registry-Einträge (argv-basiert). Führt NICHTS aus.
+ * Scans configured root directories for runnable services and
+ * produces PROPOSALS for registry entries (argv-based). Executes NOTHING.
  *
  * Erkennungs-Stufen (nach Vertrauen):
- *   1. synth-app.yaml   (Manifest: id/name/port; Start über CLI scripts/synth-<id>)
+ *   1. synth-app.yaml   (manifest: id/name/port; start via CLI scripts/synth-<id>)
  *   2. service.conf     (KEY=VALUE: ENTRY/PORT/MODE/cwd)   — SYNTH-Pipeline-Konvention
  *   3. start.sh         (Start: bash start.sh)
  *   4. package.json     (name; scripts.start → npm start; sonst main → node main)
@@ -37,12 +37,12 @@ function parseConf(text) { // einfache KEY=VALUE-Konfig
   return out;
 }
 
-function parseYamlPort(text) { // nur die paar Felder, die wir brauchen — kein YAML-Parser
+function parseYamlPort(text) { // just the few fields we need — not a YAML parser
   const get = re => { const m = String(text || '').match(re); return m ? m[1].trim().replace(/^["']|["']$/g, '') : null; };
   return { id: get(/^\s*id:\s*(.+)$/m), name: get(/^\s*name:\s*(.+)$/m), port: get(/default_port:\s*([0-9]+)/) };
 }
 
-// Erkennt EINEN Dienst in einem Verzeichnis → Vorschlag oder null.
+// Detects ONE service in a directory → proposal or null.
 function detect(dir) {
   const base = path.basename(dir);
 
@@ -90,7 +90,7 @@ function detect(dir) {
   return null;
 }
 
-// Scannt Wurzeln bis maxDepth und sammelt Vorschläge (ein Dienst je Verzeichnis).
+// Scans roots up to maxDepth and collects proposals (one service per directory).
 function scan(roots, opts) {
   opts = opts || {};
   const maxDepth = opts.maxDepth == null ? 2 : opts.maxDepth;
@@ -101,7 +101,7 @@ function scan(roots, opts) {
     if (!isDir(dir)) return;
     const prop = detect(dir);
     if (prop && !seen.has(prop.path)) { seen.add(prop.path); found.push(prop); }
-    // tiefer gehen (auch wenn hier schon etwas gefunden wurde: Unterprojekte möglich)
+    // go deeper (even if something was found here: sub-projects possible)
     let entries = [];
     try { entries = fs.readdirSync(dir); } catch (e) { return; }
     for (const name of entries) {
@@ -114,7 +114,7 @@ function scan(roots, opts) {
   return found;
 }
 
-// Markiert Vorschläge gegen eine bestehende Registry (new/known) und validiert grob.
+// Marks proposals against an existing registry (new/known) and validates roughly.
 function annotate(proposals, existingServices) {
   const have = new Set((existingServices || []).map(s => s.id));
   const havePorts = new Map();

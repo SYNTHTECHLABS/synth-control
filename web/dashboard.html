@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" data-theme="architekt">
+<html lang="en" data-theme="architekt">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -77,7 +77,7 @@ html[data-theme="jarvis"] .btn{background:#0a1b2e}
 .empty{color:var(--muted);font-size:12px;padding:26px 8px;text-align:center}
 .tokbar{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:11px;margin:10px 0;font-size:12px}
 .tokbar input{width:100%;margin-top:8px}
-/* Dienste */
+/* Services */
 .svc{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:9px}
 .svc.run{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
 .id{font-size:11px;color:var(--muted)}
@@ -97,20 +97,20 @@ html[data-theme="jarvis"] #toast{background:#0a1b2e}
     <div class="logo"><img src="/web/assets/logo.jpg" alt="SYNTH Logo"></div>
     <div><h1>SYNTH<span>.CONTROL</span></h1><div class="id" id="sub">Universe Control Center</div></div>
     <div class="meta"><div id="clock">—</div><div id="ver">v—</div></div>
-    <button class="themebtn" id="themeBtn">◐ Design</button>
+    <button class="themebtn" id="themeBtn">◐ Theme</button>
   </div>
   <div class="kpis" id="kpis"></div>
   <nav>
     <button class="on" id="tabUni" onclick="showView('uni')">🚀 Universe</button>
-    <button id="tabSvc" onclick="showView('svc')">🛰️ Dienste</button>
-    <button id="tabSet" onclick="showView('set')">⚙️ Einstellungen</button>
+    <button id="tabSvc" onclick="showView('svc')">🛰️ Services</button>
+    <button id="tabSet" onclick="showView('set')">⚙️ Settings</button>
   </nav>
 </header>
 <main>
   <div class="tokbar" id="tokbar" style="display:none">
-    <b style="color:var(--amber)">Zugriffs-Token benötigt.</b> Installieren, Starten/Stoppen, Entfernen und Einstellungen brauchen das bei der Einrichtung erzeugte Token.
-    <input id="tokInput" placeholder="Token hier einfügen" autocomplete="off">
-    <button class="btn primary" style="margin-top:8px;width:100%" id="tokSave">Token speichern</button>
+    <b style="color:var(--amber)">Access token required.</b> Install, start/stop, remove and settings need the token created during setup.
+    <input id="tokInput" placeholder="Paste token here" autocomplete="off">
+    <button class="btn primary" style="margin-top:8px;width:100%" id="tokSave">Save token</button>
   </div>
 
   <!-- UNIVERSE -->
@@ -120,44 +120,44 @@ html[data-theme="jarvis"] #toast{background:#0a1b2e}
       <p id="uniTag">Build your own mobile infrastructure.</p>
     </div>
     <div class="steps">
-      <div class="step"><b><span class="n">1</span>Token</b>Token oben einfügen.</div>
-      <div class="step"><b><span class="n">2</span>Tool wählen</b>Eine App aus dem Katalog aussuchen.</div>
-      <div class="step"><b><span class="n">3</span>Installieren</b>Ein Tipp — läuft lokal auf deinem Gerät.</div>
-      <div class="step"><b><span class="n">4</span>Starten & Öffnen</b>Auf dem 49xx-Port, den du frei wählst.</div>
+      <div class="step"><b><span class="n">1</span>Token</b>Paste the token above.</div>
+      <div class="step"><b><span class="n">2</span>Choose a tool</b>Pick an app from the catalog.</div>
+      <div class="step"><b><span class="n">3</span>Install</b>One tap — runs locally on your device.</div>
+      <div class="step"><b><span class="n">4</span>Start &amp; open</b>On the 49xx port you choose.</div>
     </div>
-    <div id="catalog"><div class="empty">Lade Katalog …</div></div>
+    <div id="catalog"><div class="empty">Loading catalog …</div></div>
   </div>
 
-  <!-- DIENSTE -->
+  <!-- SERVICES -->
   <div class="view" id="view-svc">
     <div id="list"></div>
-    <div class="sechead"><h2>🔌 BRIDGE · DIENSTE ENTDECKEN</h2><button class="btn" style="margin-left:auto;min-height:36px;padding:7px 11px" onclick="discover()">Scannen</button></div>
-    <div class="id" id="scanHint" style="margin:0 2px 9px">Durchsucht die konfigurierten Ordner nach Diensten.</div>
+    <div class="sechead"><h2>🔌 BRIDGE · DISCOVER SERVICES</h2><button class="btn" style="margin-left:auto;min-height:36px;padding:7px 11px" onclick="discover()">Scan</button></div>
+    <div class="id" id="scanHint" style="margin:0 2px 9px">Scans the configured folders for services.</div>
     <div id="props"></div>
   </div>
 
-  <!-- EINSTELLUNGEN -->
+  <!-- SETTINGS -->
   <div class="view" id="view-set">
     <div class="set">
-      <h3>Port-Serie</h3>
-      <p>SYNTH.CONTROL hat den festen Port <b id="ctrlPort">4900</b>. Alle installierbaren Tools liegen in der Serie darüber. Hier legst du die Basis fest — jedes Tool bekommt Basis + Position (z. B. Basis 4910 → 4910, 4911, 4912 …).</p>
-      <div class="field"><label>Serien-Basis</label><input type="number" id="seriesBase" min="1024" max="65000"></div>
-      <button class="btn primary" onclick="saveSeries()">Serie speichern</button>
+      <h3>Port series</h3>
+      <p>SYNTH.CONTROL has the fixed port <b id="ctrlPort">4900</b>. All installable tools sit in the series above it. Here you set the base — each tool gets base + position (e.g. base 4910 → 4910, 4911, 4912 …).</p>
+      <div class="field"><label>Series base</label><input type="number" id="seriesBase" min="1024" max="65000"></div>
+      <button class="btn primary" onclick="saveSeries()">Save series</button>
     </div>
     <div class="set">
-      <h3>Ports pro Tool</h3>
-      <p>Optional: einzelnen Tools einen eigenen Port geben (überschreibt die Serie). Leer lassen = Serien-Port.</p>
+      <h3>Ports per tool</h3>
+      <p>Optional: give individual tools their own port (overrides the series). Leave empty = series port.</p>
       <div id="portFields"><div class="empty">…</div></div>
-      <button class="btn primary" onclick="savePorts()">Ports speichern</button>
+      <button class="btn primary" onclick="savePorts()">Save ports</button>
     </div>
     <div class="set">
-      <h3>Erweitert</h3>
-      <p>Installationsziel und Bundle-Quelle. Normal nicht ändern.</p>
-      <div class="field"><label>Installationsziel (base)</label></div>
+      <h3>Advanced</h3>
+      <p>Install target and bundle source. Normally no need to change.</p>
+      <div class="field"><label>Install target (base)</label></div>
       <input type="text" class="wide" id="uBase" placeholder="~/synth/apps">
-      <div class="field" style="margin-top:9px"><label>Bundle-Quelle (source)</label></div>
+      <div class="field" style="margin-top:9px"><label>Bundle source (source)</label></div>
       <input type="text" class="wide" id="uSource" placeholder="…/04-blueprints">
-      <button class="btn" style="margin-top:10px" onclick="savePaths()">Pfade speichern</button>
+      <button class="btn" style="margin-top:10px" onclick="savePaths()">Save paths</button>
     </div>
   </div>
 </main>
@@ -169,7 +169,7 @@ var CFG={};
 function toast(m,err){var t=$('toast');t.textContent=m;t.className='show'+(err?' err':'');clearTimeout(t._t);t._t=setTimeout(function(){t.className=''},3000)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
 function hdr(){var h={'Content-Type':'application/json'};if(TOKEN)h['X-Synth-Token']=TOKEN;return h}
-function needTok(){if(!TOKEN){$('tokbar').style.display='block';toast('Token benötigt',1);return true}return false}
+function needTok(){if(!TOKEN){$('tokbar').style.display='block';toast('Token required',1);return true}return false}
 
 /* Theme */
 (function(){var t='architekt';try{t=localStorage.getItem('synth_control_theme')||'architekt'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
@@ -178,7 +178,7 @@ $('themeBtn').onclick=function(){var cur=document.documentElement.getAttribute('
 themeLabel();
 
 /* Clock */
-setInterval(function(){var d=new Date();$('clock').textContent=d.toLocaleTimeString('de-DE')},1000);
+setInterval(function(){var d=new Date();$('clock').textContent=d.toLocaleTimeString('en-GB')},1000);
 
 /* Views */
 window.showView=function(v){
@@ -189,20 +189,20 @@ window.showView=function(v){
 /* ===== UNIVERSE ===== */
 var UNI={apps:[]};
 function appActions(a){
-  if(a.core)return '<button class="cyan" onclick="uOpenSelf()">Dies ist das Kontrollzentrum</button>';
+  if(a.core)return '<button class="cyan" onclick="uOpenSelf()">This is the control center</button>';
   var h='';
-  if(!a.installed){h+='<button class="primary" onclick="uInstall(\''+a.slug+'\')">Installieren</button>';}
+  if(!a.installed){h+='<button class="primary" onclick="uInstall(\''+a.slug+'\')">Install</button>';}
   else{
-    if(a.running){h+='<button class="primary" onclick="uOpen('+a.port+')">Öffnen ↗</button><button class="stop" onclick="uAct(\''+a.slug+'\',\'stop\')">Stoppen</button>';}
-    else{h+='<button class="primary" onclick="uAct(\''+a.slug+'\',\'start\')">Starten</button>';}
-    h+='<button class="rm" onclick="uRemove(\''+a.slug+'\',\''+esc(a.name)+'\')">Entfernen</button>';
+    if(a.running){h+='<button class="primary" onclick="uOpen('+a.port+')">Open ↗</button><button class="stop" onclick="uAct(\''+a.slug+'\',\'stop\')">Stop</button>';}
+    else{h+='<button class="primary" onclick="uAct(\''+a.slug+'\',\'start\')">Start</button>';}
+    h+='<button class="rm" onclick="uRemove(\''+a.slug+'\',\''+esc(a.name)+'\')">Remove</button>';
   }
   return h;
 }
 function appCard(a){
   var dot=a.running?'dot on':(a.installed?'dot inst':'dot');
-  var badges='<span class="b port">:'+a.port+(a.fixedPort?' fix':'')+'</span>';
-  if(a.running)badges+='<span class="b run">● läuft</span>';else if(a.installed)badges+='<span class="b inst">installiert</span>';else badges+='<span class="b">nicht installiert</span>';
+  var badges='<span class="b port">:'+a.port+(a.fixedPort?' fixed':'')+'</span>';
+  if(a.running)badges+='<span class="b run">● running</span>';else if(a.installed)badges+='<span class="b inst">installed</span>';else badges+='<span class="b">not installed</span>';
   if(a.category==='business')badges+='<span class="b biz">Business</span>';
   if(a.risk&&a.risk!=='normal')badges+='<span class="b sens">'+esc(a.risk)+'</span>';
   return '<div class="card'+(a.running?' run':'')+'"><div class="crow"><div class="ico">'+esc(a.icon||'●')+'</div>'+
@@ -215,59 +215,59 @@ function loadUniverse(){
     UNI=d;$('uniTitle').textContent=d.universe||'SYNTH.UNIVERSE';$('uniTag').textContent=d.tagline||'';
     var cats=d.categories||{};var byCat={};(d.apps||[]).forEach(function(a){(byCat[a.category]=byCat[a.category]||[]).push(a)});
     var html='';Object.keys(cats).forEach(function(ck){var list=byCat[ck];if(!list)return;list.sort(function(x,y){return(x.order||99)-(y.order||99)});html+='<div class="cathead">'+esc(cats[ck])+'</div><div class="grid">'+list.map(appCard).join('')+'</div>'});
-    $('catalog').innerHTML=html||'<div class="empty">Katalog leer.</div>';
+    $('catalog').innerHTML=html||'<div class="empty">Catalog empty.</div>';
     var inst=d.apps.filter(function(a){return a.installed&&!a.core}).length;
     var run=d.apps.filter(function(a){return a.running&&!a.core}).length;
-    $('kpis').innerHTML='<div class="kpi"><b>'+(d.apps.length-1)+'</b>Tools</div><div class="kpi"><b>'+inst+'</b>installiert</div><div class="kpi"><b>'+run+'</b>aktiv</div><div class="kpi">Serie <b>'+d.portSeriesBase+'</b></div>';
-  }).catch(function(){$('catalog').innerHTML='<div class="empty">Katalog nicht erreichbar.</div>'});
+    $('kpis').innerHTML='<div class="kpi"><b>'+(d.apps.length-1)+'</b>Tools</div><div class="kpi"><b>'+inst+'</b>installed</div><div class="kpi"><b>'+run+'</b>active</div><div class="kpi">Series <b>'+d.portSeriesBase+'</b></div>';
+  }).catch(function(){$('catalog').innerHTML='<div class="empty">Catalog unreachable.</div>'});
 }
 window.uOpen=function(port){window.open('http://127.0.0.1:'+port+'/','_blank')};
-window.uOpenSelf=function(){toast('Du bist hier 🙂')};
-window.uInstall=function(slug){if(needTok())return;var pre=$('ulog-'+slug);pre.textContent='Installiere … (einen Moment)';pre.classList.add('on');
-  fetch('/api/v1/universe/install',{method:'POST',headers:hdr(),body:JSON.stringify({slug:slug})}).then(function(r){return r.json()}).then(function(d){pre.textContent=(d.output||d.message||'').trim()||'(keine Ausgabe)';toast(d.ok?'Installiert ✓':'Installation fehlgeschlagen',!d.ok);if(!d.ok&&/token/i.test(d.message||''))$('tokbar').style.display='block';loadUniverse()}).catch(function(){pre.textContent='Verbindungsfehler';toast('Verbindungsfehler',1)})};
+window.uOpenSelf=function(){toast('You\'re already here 🙂')};
+window.uInstall=function(slug){if(needTok())return;var pre=$('ulog-'+slug);pre.textContent='Installing … (one moment)';pre.classList.add('on');
+  fetch('/api/v1/universe/install',{method:'POST',headers:hdr(),body:JSON.stringify({slug:slug})}).then(function(r){return r.json()}).then(function(d){pre.textContent=(d.output||d.message||'').trim()||'(no output)';toast(d.ok?'Installed ✓':'Install failed',!d.ok);if(!d.ok&&/token/i.test(d.message||''))$('tokbar').style.display='block';loadUniverse()}).catch(function(){pre.textContent='Connection error';toast('Connection error',1)})};
 window.uAct=function(slug,action){if(needTok())return;
-  fetch('/api/v1/universe/'+action,{method:'POST',headers:hdr(),body:JSON.stringify({slug:slug})}).then(function(r){return r.json()}).then(function(d){toast(d.ok?(d.message||'ok'):(d.message||'Fehler'),!d.ok);setTimeout(loadUniverse,action==='start'?1500:800)}).catch(function(){toast('Verbindungsfehler',1)})};
-window.uRemove=function(slug,name){if(needTok())return;if(!confirm('"'+name+'" entfernen?\n\nDas Programm wird gelöscht, deine Daten/Einstellungen dieser App bleiben erhalten.'))return;
-  var pre=$('ulog-'+slug);pre.textContent='Entferne …';pre.classList.add('on');
-  fetch('/api/v1/universe/uninstall',{method:'POST',headers:hdr(),body:JSON.stringify({slug:slug})}).then(function(r){return r.json()}).then(function(d){pre.textContent=(d.output||d.message||'').trim();toast(d.ok?'Entfernt ✓':'Fehler',!d.ok);loadUniverse()}).catch(function(){toast('Verbindungsfehler',1)})};
+  fetch('/api/v1/universe/'+action,{method:'POST',headers:hdr(),body:JSON.stringify({slug:slug})}).then(function(r){return r.json()}).then(function(d){toast(d.ok?(d.message||'ok'):(d.message||'Error'),!d.ok);setTimeout(loadUniverse,action==='start'?1500:800)}).catch(function(){toast('Connection error',1)})};
+window.uRemove=function(slug,name){if(needTok())return;if(!confirm('Remove "'+name+'"?\n\nThe program is deleted; this app\'s data/settings are kept.'))return;
+  var pre=$('ulog-'+slug);pre.textContent='Removing …';pre.classList.add('on');
+  fetch('/api/v1/universe/uninstall',{method:'POST',headers:hdr(),body:JSON.stringify({slug:slug})}).then(function(r){return r.json()}).then(function(d){pre.textContent=(d.output||d.message||'').trim();toast(d.ok?'Removed ✓':'Error',!d.ok);loadUniverse()}).catch(function(){toast('Connection error',1)})};
 
-/* ===== DIENSTE ===== */
+/* ===== SERVICES ===== */
 function svcCard(s){var risk=s.risk&&s.risk!=='normal'?'<span class="risk">'+esc(s.risk)+'</span>':'';var run=s.state==='running';
   return '<div class="svc'+(run?' run':'')+'"><div class="crow"><div style="flex:1"><div class="name">'+esc(s.name)+risk+'</div><div class="id">'+esc(s.id)+(s.port?' · :'+s.port:'')+(s.pid?' · PID '+s.pid:'')+'</div></div><span class="dot'+(run?' on':'')+'"></span></div>'+
     '<div class="acts" style="margin-top:9px"><button class="primary" onclick="act(\''+s.id+'\',\'start\','+(s.confirm?'true':'false')+')" '+(run?'disabled':'')+'>▶ Start</button><button class="stop" onclick="act(\''+s.id+'\',\'stop\',false)" '+(run?'':'disabled')+'>■ Stop</button><button class="cyan" onclick="showLog(\''+s.id+'\')">Log</button></div><pre id="log-'+s.id+'"></pre></div>'}
 function draw(d){$('ver').textContent='v'+d.version;
-  $('list').innerHTML=(d.services&&d.services.length)?d.services.map(svcCard).join(''):'<div class="empty">Keine Dienste in der lokalen Registry. Nutze die Bridge oder installiere Tools im Universe-Tab.</div>'}
+  $('list').innerHTML=(d.services&&d.services.length)?d.services.map(svcCard).join(''):'<div class="empty">No services in the local registry. Use the Bridge or install tools in the Universe tab.</div>'}
 function refresh(){if(!$('view-svc').classList.contains('on'))return;fetch('/api/v1/status').then(function(r){return r.json()}).then(draw).catch(function(){})}
-window.act=function(id,action,cf){if(needTok())return;if(cf&&!confirm('Als riskant markiert. "'+action+'" ausführen?'))return;
-  fetch('/api/v1/service/'+id+'/'+action,{method:'POST',headers:hdr()}).then(function(r){return r.json()}).then(function(d){toast(d.ok?(d.message||'ok'):(d.message||'Fehler'),!d.ok);refresh()}).catch(function(){toast('Verbindungsfehler',1)})};
-window.showLog=function(id){var pre=$('log-'+id);if(pre.classList.contains('on')){pre.classList.remove('on');return}fetch('/api/v1/service/'+id+'/log').then(function(r){return r.text()}).then(function(t){pre.textContent=t||'(leer)';pre.classList.add('on')}).catch(function(){})};
-function pbadge(p){if(p.status==='known')return '<span class="b">○ bekannt</span>';if(p.portClash)return '<span class="b sens">⚠ Port belegt</span>';return '<span class="b run">＋ neu</span>'}
-function propCard(p){var argv=(p.start||[]).map(esc).join(' ');var isNew=p.status==='new';return '<div class="prop'+(isNew?'':' known')+'"><div class="crow"><div style="flex:1"><div class="name">'+esc(p.name||p.id)+'</div><div class="id">'+esc(p.source)+' · '+esc(p.id)+(p.port?' :'+p.port:'')+'</div></div>'+pbadge(p)+'</div><div class="argv">'+(argv||'(kein Start erkannt)')+'</div>'+(isNew?'<div class="acts"><button class="primary" onclick="importOne(\''+esc(p.id)+'\')">Übernehmen</button></div>':'')+'</div>'}
-window.discover=function(){fetch('/api/v1/discover').then(function(r){return r.json()}).then(function(d){$('scanHint').textContent='Suchordner: '+((d.roots||[]).join(', ')||'–');var ps=d.proposals||[];$('props').innerHTML=ps.length?ps.map(propCard).join(''):'<div class="empty">Nichts gefunden.</div>'}).catch(function(){toast('Scan fehlgeschlagen',1)})};
-window.importOne=function(id){if(needTok())return;fetch('/api/v1/discover/import',{method:'POST',headers:hdr(),body:JSON.stringify({ids:[id]})}).then(function(r){return r.json()}).then(function(d){toast(d.ok?'übernommen':'Fehler',!d.ok);refresh();discover()})};
+window.act=function(id,action,cf){if(needTok())return;if(cf&&!confirm('Marked as risky. Run "'+action+'"?'))return;
+  fetch('/api/v1/service/'+id+'/'+action,{method:'POST',headers:hdr()}).then(function(r){return r.json()}).then(function(d){toast(d.ok?(d.message||'ok'):(d.message||'Error'),!d.ok);refresh()}).catch(function(){toast('Connection error',1)})};
+window.showLog=function(id){var pre=$('log-'+id);if(pre.classList.contains('on')){pre.classList.remove('on');return}fetch('/api/v1/service/'+id+'/log').then(function(r){return r.text()}).then(function(t){pre.textContent=t||'(empty)';pre.classList.add('on')}).catch(function(){})};
+function pbadge(p){if(p.status==='known')return '<span class="b">○ known</span>';if(p.portClash)return '<span class="b sens">⚠ Port in use</span>';return '<span class="b run">＋ new</span>'}
+function propCard(p){var argv=(p.start||[]).map(esc).join(' ');var isNew=p.status==='new';return '<div class="prop'+(isNew?'':' known')+'"><div class="crow"><div style="flex:1"><div class="name">'+esc(p.name||p.id)+'</div><div class="id">'+esc(p.source)+' · '+esc(p.id)+(p.port?' :'+p.port:'')+'</div></div>'+pbadge(p)+'</div><div class="argv">'+(argv||'(no start detected)')+'</div>'+(isNew?'<div class="acts"><button class="primary" onclick="importOne(\''+esc(p.id)+'\')">Import</button></div>':'')+'</div>'}
+window.discover=function(){fetch('/api/v1/discover').then(function(r){return r.json()}).then(function(d){$('scanHint').textContent='Search folders: '+((d.roots||[]).join(', ')||'–');var ps=d.proposals||[];$('props').innerHTML=ps.length?ps.map(propCard).join(''):'<div class="empty">Nothing found.</div>'}).catch(function(){toast('Scan failed',1)})};
+window.importOne=function(id){if(needTok())return;fetch('/api/v1/discover/import',{method:'POST',headers:hdr(),body:JSON.stringify({ids:[id]})}).then(function(r){return r.json()}).then(function(d){toast(d.ok?'imported':'Error',!d.ok);refresh();discover()})};
 
-/* ===== EINSTELLUNGEN ===== */
+/* ===== SETTINGS ===== */
 function loadSettings(){
   fetch('/api/v1/config',{headers:hdr()}).then(function(r){return r.json()}).then(function(c){CFG=c;
     $('seriesBase').value=c.portSeriesBase||4910;$('uBase').value=c.universeBase||'';$('uSource').value=c.universeSource||'';
-    // Pro-Tool-Felder aus dem Katalog
+    // Per-tool fields from the catalog
     fetch('/api/v1/universe').then(function(r){return r.json()}).then(function(u){$('ctrlPort').textContent=u.controlPort||4900;
       var rows=u.apps.filter(function(a){return !a.core}).sort(function(x,y){return(x.order||99)-(y.order||99)}).map(function(a){
         var ov=(c.appPorts&&c.appPorts[a.slug])||'';
-        return '<div class="field"><label>'+esc(a.icon||'')+' '+esc(a.name)+' <span class="mut">(Serie: '+a.port+')</span></label><input type="number" min="1024" max="65535" data-slug="'+a.slug+'" value="'+ov+'" placeholder="'+a.port+'"></div>';
+        return '<div class="field"><label>'+esc(a.icon||'')+' '+esc(a.name)+' <span class="mut">(series: '+a.port+')</span></label><input type="number" min="1024" max="65535" data-slug="'+a.slug+'" value="'+ov+'" placeholder="'+a.port+'"></div>';
       }).join('');
       $('portFields').innerHTML=rows||'<div class="empty">—</div>';
     });
-  }).catch(function(){toast('Config nicht ladbar',1)})}
+  }).catch(function(){toast('Config not loadable',1)})}
 window.saveSeries=function(){if(needTok())return;var n=Number($('seriesBase').value);
-  fetch('/api/v1/config',{method:'POST',headers:hdr(),body:JSON.stringify({portSeriesBase:n})}).then(function(r){return r.json()}).then(function(d){toast(d.ok?'Serie gespeichert ✓':'Fehler',!d.ok);loadSettings()}).catch(function(){toast('Verbindungsfehler',1)})};
+  fetch('/api/v1/config',{method:'POST',headers:hdr(),body:JSON.stringify({portSeriesBase:n})}).then(function(r){return r.json()}).then(function(d){toast(d.ok?'Series saved ✓':'Error',!d.ok);loadSettings()}).catch(function(){toast('Connection error',1)})};
 window.savePorts=function(){if(needTok())return;var ap={};document.querySelectorAll('#portFields input[data-slug]').forEach(function(i){var v=i.value.trim();if(v)ap[i.getAttribute('data-slug')]=Number(v)});
-  fetch('/api/v1/config',{method:'POST',headers:hdr(),body:JSON.stringify({appPorts:ap})}).then(function(r){return r.json()}).then(function(d){toast(d.ok?'Ports gespeichert ✓ (beim nächsten Start aktiv)':'Fehler',!d.ok);loadSettings()}).catch(function(){toast('Verbindungsfehler',1)})};
+  fetch('/api/v1/config',{method:'POST',headers:hdr(),body:JSON.stringify({appPorts:ap})}).then(function(r){return r.json()}).then(function(d){toast(d.ok?'Ports saved ✓ (active on next start)':'Error',!d.ok);loadSettings()}).catch(function(){toast('Connection error',1)})};
 window.savePaths=function(){if(needTok())return;var b={};var ub=$('uBase').value.trim();var us=$('uSource').value.trim();if(ub)b.universeBase=ub;if(us)b.universeSource=us;
-  fetch('/api/v1/config',{method:'POST',headers:hdr(),body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(d){toast(d.ok?'Pfade gespeichert ✓':'Fehler',!d.ok)}).catch(function(){toast('Verbindungsfehler',1)})};
+  fetch('/api/v1/config',{method:'POST',headers:hdr(),body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(d){toast(d.ok?'Paths saved ✓':'Error',!d.ok)}).catch(function(){toast('Connection error',1)})};
 
 /* init */
-$('tokSave').onclick=function(){var v=$('tokInput').value.trim();if(!v)return;TOKEN=v;try{localStorage.setItem('synth_control_token',v)}catch(e){}$('tokbar').style.display='none';toast('Token gespeichert ✓')};
+$('tokSave').onclick=function(){var v=$('tokInput').value.trim();if(!v)return;TOKEN=v;try{localStorage.setItem('synth_control_token',v)}catch(e){}$('tokbar').style.display='none';toast('Token saved ✓')};
 if(!TOKEN)$('tokbar').style.display='block';
 loadUniverse();
 setInterval(function(){if($('view-uni').classList.contains('on'))loadUniverse();else if($('view-svc').classList.contains('on'))refresh();},4000);

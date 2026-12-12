@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Neutraler Demo-Dienst: HTTP-Uhr. Keine Abhängigkeiten.
+// Neutral demo service: HTTP clock. No dependencies.
 const http = require('http');
 const PORT = Number(process.env.PORT || 39001);
 http.createServer((req, res) => {
