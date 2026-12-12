@@ -2,6 +2,17 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/) · SemVer.
 
+## [0.4.1] — 2026-12-12
+
+Bug fixes found during a full isolated on-device install test.
+
+### Fixed
+- **First-time setup no longer loops.** The server computed `setupMode`/`cfg` once at startup, so after finishing setup the process stayed frozen in setup mode (dashboard unreachable, `/api/v1/health` reported `setup:true` forever) until a restart. Config is now re-read per request.
+- **Catalog no longer empty after install.** `install.sh` did not copy the `universe/` directory, so an installed Control had no `catalog.json` ("Catalog empty", "-1 Tools"). `universe/` is now included in the copy step.
+
+### Added
+- **Hybrid install.** When an app's bundle is not yet on the device, `POST /api/v1/universe/install` returns the exact `git clone … && bash install.sh` command (`needsFetch: true`), which the dashboard shows and copies to the clipboard — instead of a dead-end "Installer not found". If the bundle is already present, one-tap install runs as before. GitHub owner is read from `catalog.defaults.githubOwner`.
+
 ## [0.4.0] — 2026-12-09 — DRAFT/BETA
 Curated store, 49xx port series, freely definable ports, install/remove and theme toggle.
 

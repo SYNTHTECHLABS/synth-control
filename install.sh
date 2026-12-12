@@ -29,7 +29,7 @@ if [ -n "${AVAIL:-}" ] && [ "$AVAIL" -lt 20480 ]; then say "WARNING: low free st
 
 # 3) Copy files (idempotent)
 mkdir -p "$APP_DIR"
-for d in src web demo scripts tests docs; do
+for d in src web universe demo scripts tests docs; do
   [ -d "$SRC/$d" ] || continue
   mkdir -p "$APP_DIR/$d"
   cp -R "$SRC/$d/." "$APP_DIR/$d/"

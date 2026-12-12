@@ -4,7 +4,7 @@
   "tagline": "Build your own mobile infrastructure.",
   "domain": "synthtechlabs.com",
   "updated": "2026-12-11",
-  "defaults": { "bind": "127.0.0.1", "base": "~/synth/apps", "api": "/api/v1", "portSeriesBase": 4910, "controlPort": 4900 },
+  "defaults": { "bind": "127.0.0.1", "base": "~/synth/apps", "api": "/api/v1", "portSeriesBase": 4910, "controlPort": 4900, "githubOwner": "SYNTHTECHLABS" },
   "categories": {
     "control": "Control & Core",
     "ai": "AI & Assistance",

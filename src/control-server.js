@@ -22,7 +22,7 @@ const { spawn } = require('child_process');
 const discover = require('./discover');
 
 const APP = 'SYNTH.CONTROL';
-const VERSION = '0.4.0';
+const VERSION = '0.4.1';
 const SCHEMA = 'synth-control-registry/2';
 
 // ---- Paths (Blueprint 3.3) ----
@@ -271,13 +271,18 @@ function originOk(req, port) {
 
 // ---- Server ----
 function startServer() {
-  const cfg = loadConfig();
-  const PORT = Number((cfg && cfg.port) || process.env.SYNTH_CONTROL_PORT || 4900);
-  const HOST = (cfg && cfg.bind) || process.env.SYNTH_CONTROL_BIND || '127.0.0.1';
-  const setupMode = !cfg || !cfg.token;
-  const DISCOVER_ROOTS = (cfg && Array.isArray(cfg.discoverRoots) && cfg.discoverRoots.length) ? cfg.discoverRoots : discover.DEFAULT_ROOTS;
+  const bootCfg = loadConfig();
+  const PORT = Number((bootCfg && bootCfg.port) || process.env.SYNTH_CONTROL_PORT || 4900);
+  const HOST = (bootCfg && bootCfg.bind) || process.env.SYNTH_CONTROL_BIND || '127.0.0.1';
+  const bootSetup = !bootCfg || !bootCfg.token;
 
   const handler = async (req, res) => {
+    // Re-read config on every request so first-time setup takes effect
+    // immediately — without this the server stays frozen in setup mode until
+    // a restart (dashboard unreachable, health reports setup:true forever).
+    const cfg = loadConfig();
+    const setupMode = !cfg || !cfg.token;
+    const DISCOVER_ROOTS = (cfg && Array.isArray(cfg.discoverRoots) && cfg.discoverRoots.length) ? cfg.discoverRoots : discover.DEFAULT_ROOTS;
     let u;
     try { u = new URL(req.url, 'http://' + HOST + ':' + PORT); } catch (e) { return json(res, 400, { ok: false }); }
     const p = u.pathname;
@@ -372,7 +377,15 @@ function startServer() {
       if (a.status === 'concept') return json(res, 400, { ok: false, message: 'Konzept-App — keine Installation' });
       const dir = path.join(universeSource(), a.repo);
       const script = path.join(dir, 'install.sh');
-      if (!fs.existsSync(script)) return json(res, 404, { ok: false, message: 'Installer not found (' + a.repo + ')' });
+      if (!fs.existsSync(script)) {
+        // Hybrid install: the bundle is not on this device yet. Instead of a dead
+        // end, hand back the exact command to fetch + install it in the terminal.
+        const owner = (cat.defaults && cat.defaults.githubOwner) || 'SYNTHTECHLABS';
+        const q = dir.replace(/'/g, "'\\''");
+        const command = "git clone https://github.com/" + owner + "/" + a.repo + ".git '" + q + "' && cd '" + q + "' && bash install.sh";
+        return json(res, 200, { ok: false, needsFetch: true, slug, repo: a.repo, command: command,
+          message: 'Not on this device yet. Run this in Termux, then tap Install again.' });
+      }
       const out = await runInstall(script, dir);
       return json(res, out.code === 0 ? 200 : 500, { ok: out.code === 0, slug, code: out.code, output: out.text });
     }
@@ -487,11 +500,11 @@ function startServer() {
 
   http.createServer(handler).listen(PORT, HOST, () => {
     console.log('============================================================');
-    console.log(' ' + APP + ' v' + VERSION + (setupMode ? '  [SETUP]' : ''));
+    console.log(' ' + APP + ' v' + VERSION + (bootSetup ? '  [SETUP]' : ''));
     console.log(' URL : http://127.0.0.1:' + PORT + '/');
     console.log(' DATA: ' + DATA_DIR);
     console.log('============================================================');
-    if (setupMode) console.log('First-time setup: open in the browser.');
+    if (bootSetup) console.log('First-time setup: open in the browser.');
   });
 }
 

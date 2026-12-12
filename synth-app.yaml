@@ -1,7 +1,7 @@
 schema: 1
 id: synth-control
 name: SYNTH.CONTROL
-version: 0.4.0
+version: 0.4.1
 category: infrastructure
 runtime: termux
 standalone: true

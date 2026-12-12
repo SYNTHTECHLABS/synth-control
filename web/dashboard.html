@@ -300,7 +300,9 @@ function loadUniverse(){
 window.uOpen=function(port){window.open('http://127.0.0.1:'+port+'/','_blank')};
 window.uOpenSelf=function(){toast('You\'re already here 🙂')};
 window.uInstall=function(slug){if(needTok())return;var pre=$('ulog-'+slug);pre.textContent='Installing … (one moment)';pre.classList.add('on');
-  fetch('/api/v1/universe/install',{method:'POST',headers:hdr(),body:JSON.stringify({slug:slug})}).then(function(r){return r.json()}).then(function(d){pre.textContent=(d.output||d.message||'').trim()||'(no output)';toast(d.ok?'Installed ✓':'Install failed',!d.ok);if(!d.ok&&/token/i.test(d.message||''))$('tokbar').style.display='block';loadUniverse()}).catch(function(){pre.textContent='Connection error';toast('Connection error',1)})};
+  fetch('/api/v1/universe/install',{method:'POST',headers:hdr(),body:JSON.stringify({slug:slug})}).then(function(r){return r.json()}).then(function(d){
+    if(d.needsFetch&&d.command){pre.textContent='▸ Not on this device yet.\nRun this in Termux, then tap Install again:\n\n'+d.command;try{navigator.clipboard.writeText(d.command);toast('Command copied — paste in Termux',0)}catch(e){toast('Copy the command below into Termux',0)}return}
+    pre.textContent=(d.output||d.message||'').trim()||'(no output)';toast(d.ok?'Installed ✓':'Install failed',!d.ok);if(!d.ok&&/token/i.test(d.message||''))$('tokbar').style.display='block';loadUniverse()}).catch(function(){pre.textContent='Connection error';toast('Connection error',1)})};
 window.uAct=function(slug,action){if(needTok())return;
   fetch('/api/v1/universe/'+action,{method:'POST',headers:hdr(),body:JSON.stringify({slug:slug})}).then(function(r){return r.json()}).then(function(d){toast(d.ok?(d.message||'ok'):(d.message||'Error'),!d.ok);setTimeout(loadUniverse,action==='start'?1500:800)}).catch(function(){toast('Connection error',1)})};
 window.uRemove=function(slug,name){if(needTok())return;if(!confirm('Remove "'+name+'"?\n\nThe program is deleted; this app\'s data/settings are kept.'))return;
