@@ -90,6 +90,12 @@
       "tagline": "Turn plain language into importable Tasker tasks.",
       "summary": "Generate Tasker tasks with your own Gemini CLI (read-only), review, then confirm-save a .tsk.xml into the Tasker import folder. Requires Gemini CLI + Tasker. Stores no keys.",
       "status": "beta", "risk": "normal", "repo": "synth-tasker-gen", "icon": "🧩", "order": 13
+    },
+    {
+      "slug": "claude-bridge", "name": "SYNTH.CLAUDE BRIDGE", "seriesIndex": 12, "port": 4922, "category": "ops",
+      "tagline": "Wire Tasker to Claude Code, both ways.",
+      "summary": "Turnkey Android/Tasker <-> Claude Code link: Claude -> phone via allowlisted am broadcast, phone -> Claude via an inbox folder (never auto-run), plus ready-to-import Tasker profiles. Requires Termux + Claude Code + Tasker; see docs/CLAUDE-TASKER-SETUP.md.",
+      "status": "beta", "risk": "normal", "repo": "synth-claude-bridge", "icon": "🤖", "order": 14
     }
   ]
 }

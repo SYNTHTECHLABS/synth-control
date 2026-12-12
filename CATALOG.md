@@ -30,6 +30,7 @@ The catalog is the single source at [`universe/catalog.json`](universe/catalog.j
 | ✉️ **SYNTH.MAILER** | 4919 | Business | Template-based bulk mail (dry-run; sending requires confirmation) | beta · sensitive |
 | 🎨 **SYNTH.STUDIO** | 4920 | Media | Content production (assets/jobs/plans, demo content) | beta · sensitive |
 | 🧩 **SYNTH.TASKER GEN** | 4921 | AI | Generate importable Tasker tasks via the Gemini CLI (review, confirm-save) | beta |
+| 🤖 **SYNTH.CLAUDE BRIDGE** | 4922 | Operations | Two-way Tasker ↔ Claude Code link: broadcasts, inbox, ready-to-import Tasker profiles | beta |
 
 *Port = default of the 49xx series (base 4910 + position). CONTROL always stays 4900.
 
