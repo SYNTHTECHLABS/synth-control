@@ -89,12 +89,88 @@ html[data-theme="jarvis"] .btn{background:#0a1b2e}
 #toast{position:fixed;left:50%;bottom:calc(18px + var(--safe-b));transform:translateX(-50%) translateY(16px);background:#0c1d15;border:1px solid var(--line);color:var(--accent);padding:10px 15px;border-radius:9px;opacity:0;transition:.25s;z-index:30;max-width:90vw;font-size:12.5px}
 html[data-theme="jarvis"] #toast{background:#0a1b2e}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}#toast.err{color:var(--danger);border-color:#6b1f2a}
+/* --- boot intro --- */
+#boot{position:fixed;inset:0;z-index:9999;background:var(--bg);overflow:hidden;opacity:1;transition:opacity .6s ease}
+#boot.hide{opacity:0;pointer-events:none}
+#boot .glowbg{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%),radial-gradient(circle at 80% 90%,color-mix(in srgb,var(--cyan) 12%,transparent),transparent 55%)}
+#boot .frame{position:absolute;inset:0;z-index:1;background-position:center;background-repeat:no-repeat;background-size:contain;opacity:0;transition:opacity .7s ease;will-change:opacity}
+#boot .frame.on{opacity:1}
+#boot .skip{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(16px + var(--safe-b));z-index:3;appearance:none;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--muted);border-radius:8px;padding:8px 12px;font:inherit;font-size:11px;letter-spacing:.05em}
+#boot .snd{position:absolute;left:50%;bottom:calc(16px + var(--safe-b));transform:translateX(-50%);z-index:3;color:var(--cyan);font-size:11px;letter-spacing:.08em;opacity:0;transition:opacity .4s;pointer-events:none;text-shadow:0 0 8px var(--glow)}
+#boot .snd.show{opacity:.92;animation:sndpulse 1.4s ease-in-out infinite}
+@keyframes sndpulse{50%{opacity:.4}}
+@media (prefers-reduced-motion: reduce){#boot .frame{transition:none}}
 </style>
 </head>
 <body>
+<div id="boot" aria-hidden="true">
+  <div class="glowbg"></div>
+  <button class="skip" id="bootSkip" type="button">Skip ⏭</button>
+  <div class="snd" id="bootSnd">🔊 tap for sound</div>
+  <audio id="bootAudio" src="/web/assets/boot.mp3" preload="auto"></audio>
+</div>
+<script>
+/* SYNTH boot intro: auto-play image sequence (web/assets/boot/frame-01..NN) ending on the
+ * logo, with web/assets/boot.mp3. Tries sound immediately; if Chrome blocks it, starts on the
+ * first touch/key. Shows once per session (?boot=1 forces, ?boot=0 skips). Degrades to nothing
+ * if no assets are present, so it never blocks the dashboard. */
+(function(){
+  var boot=document.getElementById('boot'); if(!boot) return;
+  var qs=new URLSearchParams(location.search);
+  if(qs.get('boot')==='0'){ boot.remove(); return; }
+  var force=qs.get('boot')==='1';
+  try{ if(!force && sessionStorage.getItem('synth_boot_shown')){ boot.remove(); return; } }catch(e){}
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MAXFRAMES=24, SEQ_MS=900, HOLD_MS=1300, FADE_MS=720, LOGO='/web/assets/logo.jpg';
+  var audio=document.getElementById('bootAudio'), sndHint=document.getElementById('bootSnd');
+  var killed=false, timers=[], audioFailed=false;
+  if(audio) audio.addEventListener('error',function(){ audioFailed=true; if(sndHint) sndHint.classList.remove('show'); });
+
+  function tryLoad(url){ return new Promise(function(res){ var im=new Image(); im.onload=function(){res(url)}; im.onerror=function(){res(null)}; im.src=url; }); }
+  function pad(n){ return (n<10?'0':'')+n; }
+  async function discover(){
+    var frames=[];
+    for(var i=1;i<=MAXFRAMES;i++){ var found=null;
+      var exts=['jpg','jpeg','png','webp'];
+      for(var j=0;j<exts.length;j++){ var u='/web/assets/boot/frame-'+pad(i)+'.'+exts[j]; if(await tryLoad(u)){ found=u; break; } }
+      if(!found) break; frames.push(found);
+    }
+    if(await tryLoad(LOGO)) frames.push(LOGO);
+    return frames;
+  }
+  function fadeAudio(){ if(!audio)return; var v=audio.volume||1; var id=setInterval(function(){ v-=0.14; if(v<=0){ try{audio.pause()}catch(e){} clearInterval(id); } else { try{audio.volume=Math.max(0,v)}catch(e){} } },60); }
+  function end(){ if(killed)return; killed=true; try{sessionStorage.setItem('synth_boot_shown','1')}catch(e){} fadeAudio(); boot.classList.add('hide'); timers.push(setTimeout(function(){ boot.remove(); }, FADE_MS+60)); }
+  function tryAudio(){
+    if(!audio||audioFailed) return; try{audio.volume=1}catch(e){}
+    var p=audio.play();
+    if(p&&p.catch){ p.then(function(){ if(sndHint) sndHint.classList.remove('show'); }).catch(function(){
+      if(audioFailed) return;
+      if(sndHint) sndHint.classList.add('show');
+      var go=function(){ audio.play().then(function(){ if(sndHint) sndHint.classList.remove('show'); }).catch(function(){}); cleanup(); };
+      var evs=['pointerdown','keydown','touchstart'];
+      var cleanup=function(){ evs.forEach(function(ev){ window.removeEventListener(ev,go,true); }); };
+      evs.forEach(function(ev){ window.addEventListener(ev,go,true); });
+    }); }
+  }
+  var sk=document.getElementById('bootSkip'); if(sk) sk.addEventListener('click',end);
+  window.addEventListener('keydown',function(e){ if(e.key==='Escape') end(); });
+  window.synthReplayBoot=function(){ try{sessionStorage.removeItem('synth_boot_shown')}catch(e){} var u=new URL(location.href); u.searchParams.set('boot','1'); location.href=u.toString(); };
+
+  discover().then(function(frames){
+    if(!frames.length){ boot.remove(); return; }     // no assets -> never block the dashboard
+    tryAudio();
+    var layers=frames.map(function(u){ var d=document.createElement('div'); d.className='frame'; d.style.backgroundImage='url("'+u+'")'; boot.appendChild(d); return d; });
+    function show(i){ layers.forEach(function(l,k){ l.classList.toggle('on', k===i); }); }
+    if(reduce){ show(frames.length-1); timers.push(setTimeout(end, 1800)); return; }
+    var idx=0; show(0);
+    function next(){ idx++; if(idx>=frames.length){ timers.push(setTimeout(end, HOLD_MS)); return; } show(idx); timers.push(setTimeout(next, SEQ_MS)); }
+    timers.push(setTimeout(next, SEQ_MS));
+  });
+})();
+</script>
 <header>
   <div class="top">
-    <div class="logo"><img src="/web/assets/logo.jpg" alt="SYNTH Logo"></div>
+    <div class="logo" title="Replay intro" style="cursor:pointer" onclick="window.synthReplayBoot&&window.synthReplayBoot()"><img src="/web/assets/logo.jpg" alt="SYNTH Logo"></div>
     <div><h1>SYNTH<span>.CONTROL</span></h1><div class="id" id="sub">Universe Control Center</div></div>
     <div class="meta"><div id="clock">—</div><div id="ver">v—</div></div>
     <button class="themebtn" id="themeBtn">◐ Theme</button>
