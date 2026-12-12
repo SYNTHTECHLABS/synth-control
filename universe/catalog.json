@@ -32,9 +32,9 @@
       "status": "beta", "risk": "normal", "repo": "synth-gemini-gateway", "icon": "✨", "order": 3
     },
     {
-      "slug": "appbuilder", "name": "SYNTH.APPBUILDER", "seriesIndex": 2, "port": 4912, "category": "ai",
-      "tagline": "Turn an idea into an Android app — guided and local.",
-      "summary": "Generates app scaffolds and APK build plans from templates. No keystores in the blueprint (signing stays local).",
+      "slug": "appbuilder", "name": "SYNTH.APPBUILDER", "seriesIndex": 2, "port": 4912, "category": "infrastructure",
+      "tagline": "Store URL in, signed Android APK out — local.",
+      "summary": "Turns a Shopify/https store URL into an installable, signed APK/AAB: WebView wrapper template, bundled Gradle, sign + verify + export. Needs a device Android toolchain (see docs/REQUIREMENTS.md); keystores stay local, never in the repo.",
       "status": "beta", "risk": "normal", "repo": "synth-appbuilder", "icon": "🧱", "order": 4
     },
     {
