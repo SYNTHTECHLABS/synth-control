@@ -66,7 +66,7 @@ POST /api/v1/setup                           # setup mode only
 
 1. `bash install.sh` → copies to `~/synth/apps/synth-control`, links the CLI.
 2. `synth-control start`.
-3. Browser `http://127.0.0.1:3030/` → wizard (port, demo services) → note the token.
+3. Browser `http://127.0.0.1:4900/` → wizard (port, demo services) → note the token.
 4. Dashboard: control services.
 
 ## Normal operation (example)

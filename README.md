@@ -3,7 +3,7 @@
 **Android Control Center** — manage your local Termux services, background processes and automations from a central dashboard, right on your smartphone. From here you also install and control the other SYNTH tools.
 
 > Part of **SYNTH.UNIVERSE** · *Build your own mobile infrastructure.*
-> Status: **BETA** — not yet device-tested; screenshots to follow.
+> Status: **BETA** — install, setup and one-tap tool install were tested end-to-end in an isolated sandbox on a Galaxy Fold 7 (Termux, Node 24). Not yet field-tested on other devices; more screenshots to follow.
 
 <p align="center">
   <img src="web/assets/logo.jpg" alt="SYNTH Logo" width="120">
@@ -98,7 +98,7 @@ On first run the **setup wizard** walks you through the port + optional demo ser
 
 ## Install more tools (Universe launcher)
 
-In the dashboard under **Universe** you see the catalog ([CATALOG.md](CATALOG.md)). Each tool offers *Install / Start / Stop / Remove*. CONTROL has the fixed port **4900**; all installable tools run in the **49xx series** (4910 +), which you can freely adjust in the **Settings** area.
+In the dashboard under **Universe** you see the catalog ([CATALOG.md](CATALOG.md)). Each tool offers *Install / Start / Stop / Remove*. **Install** downloads the tool's public repository from GitHub (`git clone --depth 1`, no shell, no login) into `~/.local/share/synth/sources/` and runs its `install.sh`. This needs internet and `git` (`pkg install git`). If the download fails, the dashboard shows the exact command to run by hand. CONTROL has the fixed port **4900**; all installable tools run in the **49xx series** (4910 +), which you can freely adjust in the **Settings** area.
 
 ## Update / uninstall
 

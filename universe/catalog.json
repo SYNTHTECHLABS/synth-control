@@ -50,40 +50,10 @@
       "status": "beta", "risk": "normal", "repo": "synth-health", "icon": "❤️‍🩹", "order": 6
     },
     {
-      "slug": "subtitles", "name": "SYNTH.SUBTITLES", "seriesIndex": 5, "port": 4915, "category": "media",
-      "tagline": "Subtitles & translation for your clips.",
-      "summary": "Transcribes and translates videos to SRT/VTT. Uses local/CLI backends; no media data in the repo (neutral demo only).",
-      "status": "beta", "risk": "normal", "repo": "synth-subtitles", "icon": "💬", "order": 7
-    },
-    {
-      "slug": "multi-short", "name": "SYNTH.MULTI-SHORT", "seriesIndex": 6, "port": 4916, "category": "media",
-      "tagline": "One clip, many shorts — planned automatically.",
-      "summary": "Plans multiple shorts from source material (cut list, job queue, ffmpeg command preview). Rendering optional; demo-safe.",
-      "status": "beta", "risk": "normal", "repo": "synth-multi-short", "icon": "🎬", "order": 8
-    },
-    {
-      "slug": "voice-pro", "name": "SYNTH.VOICE PRO", "seriesIndex": 7, "port": 4917, "category": "ai",
-      "tagline": "Text becomes voice.",
-      "summary": "TTS gateway with a job queue. External TTS backends optional and only via user-supplied keys; the blueprint stores no keys.",
-      "status": "beta", "risk": "normal", "repo": "synth-voice-pro", "icon": "🗣️", "order": 9
-    },
-    {
       "slug": "paypal-sync", "name": "SYNTH.PAYPAL SYNC", "seriesIndex": 8, "port": 4918, "category": "business",
       "tagline": "Payments and shop in lockstep.",
       "summary": "Tracking sync Shopify → PayPal (Add Tracking) with a setup wizard. Demo mode without network; live mode with your own keys. Write actions only after confirmation.",
       "status": "beta", "risk": "sensitive", "repo": "synth-paypal-sync", "icon": "💳", "order": 10
-    },
-    {
-      "slug": "mailer", "name": "SYNTH.MAILER", "seriesIndex": 9, "port": 4919, "category": "business",
-      "tagline": "Bulk mail, clean and confirmed.",
-      "summary": "Template-based mail sending. Blueprint without recipient lists/customer data; sending is dry-run and requires confirmation.",
-      "status": "beta", "risk": "sensitive", "repo": "synth-mailer", "icon": "✉️", "order": 11
-    },
-    {
-      "slug": "studio", "name": "SYNTH.STUDIO", "seriesIndex": 10, "port": 4920, "category": "media",
-      "tagline": "Your content studio on the device.",
-      "summary": "Content production (assets, jobs, plans) with NEUTRAL demo content; sensitive content removed.",
-      "status": "beta", "risk": "sensitive", "repo": "synth-studio", "icon": "🎨", "order": 12
     },
     {
       "slug": "tasker-gen", "name": "SYNTH.TASKER GEN", "seriesIndex": 11, "port": 4921, "category": "ai",

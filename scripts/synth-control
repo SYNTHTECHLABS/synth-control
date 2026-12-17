@@ -11,7 +11,8 @@ PIDFILE="$DATA_DIR/server.pid"
 LOG="$DATA_DIR/logs/server.log"
 mkdir -p "$DATA_DIR/logs"
 
-port_from_config(){ node -e "try{console.log(require('$CONFIG_DIR/config.json').port||3030)}catch(e){console.log(3030)}" 2>/dev/null || echo 3030; }
+# Same order as the server: config.json port > SYNTH_CONTROL_PORT > 4900
+port_from_config(){ SYNTH_CFG="$CONFIG_DIR/config.json" node -e "let p;try{p=require(process.env.SYNTH_CFG).port}catch(e){}console.log(p||process.env.SYNTH_CONTROL_PORT||4900)" 2>/dev/null || echo "${SYNTH_CONTROL_PORT:-4900}"; }
 
 is_running(){ [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE" 2>/dev/null)" 2>/dev/null; }
 

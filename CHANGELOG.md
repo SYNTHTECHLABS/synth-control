@@ -2,6 +2,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/) · SemVer.
 
+## [0.5.0] — 2026-12-17
+
+### Changed
+- **One-tap install now really installs.** `POST /api/v1/universe/install` downloads the tool's public repository from GitHub (`git clone --depth 1`, argv-only, no shell, `GIT_TERMINAL_PROMPT=0`) into the source folder (default `~/.local/share/synth/sources/`) and runs its `install.sh`. If git or the network is missing, the response still carries the manual command (`needsFetch`) plus the git output. Repo/owner names are validated.
+- **Catalog reduced to the 9 tools that have a public repository.** Subtitles, Multi-Short, Voice Pro, Mailer and Studio are removed until they are published. Their ports stay reserved (port = series base + fixed index).
+- Remaining German server messages translated (`started`, `Concept app — no installation`, `ERROR:`).
+
+### Fixed
+- **CLI printed/checked the wrong port (3030).** `synth-control start|status|doctor` fell back to 3030 before setup. It now uses config port > `SYNTH_CONTROL_PORT` > 4900, like the server. `BLUEPRINT.md` corrected as well.
+
 ## [0.4.1] — 2026-12-12
 
 Bug fixes found during a full isolated on-device install test.

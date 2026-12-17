@@ -22,7 +22,7 @@ const { spawn } = require('child_process');
 const discover = require('./discover');
 
 const APP = 'SYNTH.CONTROL';
-const VERSION = '0.4.1';
+const VERSION = '0.5.0';
 const SCHEMA = 'synth-control-registry/2';
 
 // ---- Paths (Blueprint 3.3) ----
@@ -62,7 +62,26 @@ function currentRoots() { const c = loadConfig() || {}; return (Array.isArray(c.
 const UNIVERSE_FILE = path.join(__dirname, '..', 'universe', 'catalog.json');
 function loadCatalog() { return readJson(UNIVERSE_FILE, { apps: [] }); }
 function universeBase() { const c = loadConfig() || {}; return expandHome(c.universeBase || '~/synth/apps'); }
-function universeSource() { const c = loadConfig() || {}; return c.universeSource ? expandHome(c.universeSource) : path.join(__dirname, '..', '..'); }
+// Where bundle sources live. Configured dir > dev layout (sibling folders of this app) > ~/.local/share/synth/sources.
+const DEFAULT_SOURCES = path.join(HOME, '.local', 'share', 'synth', 'sources');
+function universeSource() { const c = loadConfig() || {}; return c.universeSource ? expandHome(c.universeSource) : DEFAULT_SOURCES; }
+function bundleDir(repo) {
+  const cands = [universeSource(), path.join(__dirname, '..', '..')];
+  for (const base of cands) { const d = path.join(base, repo); if (fs.existsSync(path.join(d, 'install.sh'))) return d; }
+  return path.join(universeSource(), repo);
+}
+function runGit(args, cwd) {
+  return new Promise((resolve) => {
+    let text = ''; const cap = d => { text += d.toString(); if (text.length > 8000) text = text.slice(-8000); };
+    const env = Object.assign({}, process.env, { GIT_TERMINAL_PROMPT: '0' });
+    let ch; try { ch = spawn('git', args, { cwd: cwd || undefined, stdio: ['ignore', 'pipe', 'pipe'], env }); }
+    catch (e) { return resolve({ code: 1, text: e.message }); }
+    ch.stdout.on('data', cap); ch.stderr.on('data', cap);
+    ch.on('error', e => resolve({ code: 127, text: text + '\n' + e.message }));
+    ch.on('close', c => resolve({ code: c == null ? 1 : c, text }));
+    setTimeout(() => { try { ch.kill('SIGTERM'); } catch (e) {} }, 180000);
+  });
+}
 function portSeriesBase() { const c = loadConfig() || {}; const cat = loadCatalog(); return Number(c.portSeriesBase || (cat.defaults && cat.defaults.portSeriesBase) || 4910); }
 // Port resolution: fixed apps (CONTROL) keep their port; otherwise user override > series base+index > catalog default.
 function resolvedPort(a) {
@@ -93,7 +112,7 @@ function runInstall(script, cwd, args) {
     let text = ''; const cap = d => { text += d.toString(); if (text.length > 20000) text = text.slice(-20000); };
     const ch = spawn('bash', [script].concat(args || []), { cwd, stdio: ['ignore', 'pipe', 'pipe'] });
     ch.stdout.on('data', cap); ch.stderr.on('data', cap);
-    ch.on('error', e => resolve({ code: 1, text: text + '\nFEHLER: ' + e.message }));
+    ch.on('error', e => resolve({ code: 1, text: text + '\nERROR: ' + e.message }));
     ch.on('close', c => resolve({ code: c == null ? 1 : c, text }));
     setTimeout(() => { try { ch.kill('SIGTERM'); } catch (e) {} }, 120000);
   });
@@ -142,7 +161,7 @@ function validateService(s) {
   if (!Array.isArray(s.start) || s.start.length < 1 || s.start.some(x => typeof x !== 'string'))
     errs.push('start muss eine argv-Liste (string[]) sein — kein Shell-String');
   if (s.stop != null && (!Array.isArray(s.stop) || s.stop.some(x => typeof x !== 'string')))
-    errs.push('stop muss null oder eine argv-Liste sein');
+    errs.push('stop must be null or an argv list');
   if (s.port != null && !(Number.isInteger(s.port) && s.port > 0 && s.port < 65536)) errs.push('port invalid');
   return errs;
 }
@@ -212,7 +231,7 @@ async function startService(s) {
   child.unref();
   try { fs.closeSync(fd); } catch (e) {}
   recordPid(s.id, childPid);
-  return { ok: true, message: 'gestartet', pid: childPid };
+  return { ok: true, message: 'started', pid: childPid };
 }
 
 async function stopService(s) {
@@ -288,7 +307,7 @@ function startServer() {
     const p = u.pathname;
     const method = req.method;
 
-    // Health ist immer offen (keine Secrets)
+    // Health is always open (no secrets)
     if (method === 'GET' && p === '/api/v1/health')
       return json(res, 200, { ok: true, app: APP, version: VERSION, setup: setupMode });
 
@@ -374,20 +393,31 @@ function startServer() {
       const cat = loadCatalog();
       const a = (cat.apps || []).find(x => x.slug === slug);
       if (!a) return json(res, 404, { ok: false, message: 'App unknown' });
-      if (a.status === 'concept') return json(res, 400, { ok: false, message: 'Konzept-App — keine Installation' });
-      const dir = path.join(universeSource(), a.repo);
-      const script = path.join(dir, 'install.sh');
+      if (a.status === 'concept') return json(res, 400, { ok: false, message: 'Concept app — no installation' });
+      const owner = (cat.defaults && cat.defaults.githubOwner) || 'SYNTHTECHLABS';
+      if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(a.repo) || !/^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(owner)) return json(res, 400, { ok: false, message: 'Invalid catalog entry' });
+      let dir = bundleDir(a.repo);
+      let script = path.join(dir, 'install.sh');
+      let log = '';
       if (!fs.existsSync(script)) {
-        // Hybrid install: the bundle is not on this device yet. Instead of a dead
-        // end, hand back the exact command to fetch + install it in the terminal.
-        const owner = (cat.defaults && cat.defaults.githubOwner) || 'SYNTHTECHLABS';
-        const q = dir.replace(/'/g, "'\\''");
-        const command = "git clone https://github.com/" + owner + "/" + a.repo + ".git '" + q + "' && cd '" + q + "' && bash install.sh";
-        return json(res, 200, { ok: false, needsFetch: true, slug, repo: a.repo, command: command,
-          message: 'Not on this device yet. Run this in Termux, then tap Install again.' });
+        // Fetch the bundle from GitHub (public repo, plain https, argv-only git — no shell).
+        const url = 'https://github.com/' + owner + '/' + a.repo + '.git';
+        const manual = "git clone " + url + " '" + dir.replace(/'/g, "'\\''") + "' && cd '" + dir.replace(/'/g, "'\\''") + "' && bash install.sh";
+        if (fs.existsSync(dir) && fs.readdirSync(dir).length) return json(res, 409, { ok: false, slug, message: 'Source folder exists but has no install.sh: ' + dir + ' — remove it and retry.' });
+        fs.mkdirSync(path.dirname(dir), { recursive: true });
+        const g = await runGit(['clone', '--depth', '1', url, dir]);
+        if (g.code !== 0) {
+          try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {}
+          const noGit = g.code === 127;
+          return json(res, 200, { ok: false, needsFetch: true, slug, repo: a.repo, command: manual,
+            message: (noGit ? 'git is not installed (pkg install git). ' : 'Download from GitHub failed (network or repo missing). ') + 'You can fetch it manually in Termux, then tap Install again.', output: g.text.trim() });
+        }
+        log = 'Downloaded ' + url + '\n\n';
+        script = path.join(dir, 'install.sh');
+        if (!fs.existsSync(script)) return json(res, 500, { ok: false, slug, message: 'Downloaded repository has no install.sh', output: log });
       }
       const out = await runInstall(script, dir);
-      return json(res, out.code === 0 ? 200 : 500, { ok: out.code === 0, slug, code: out.code, output: out.text });
+      return json(res, out.code === 0 ? 200 : 500, { ok: out.code === 0, slug, code: out.code, output: log + out.text });
     }
     if (method === 'POST' && p === '/api/v1/universe/start') {
       const body = await readBody(req);
@@ -412,7 +442,7 @@ function startServer() {
       const env = Object.assign({}, process.env); env[appPortEnv(slug)] = String(port);
       try { const ch = spawn('bash', [cli, 'start'], { cwd: dir, detached: true, stdio: 'ignore', env }); ch.unref(); }
       catch (e) { return json(res, 500, { ok: false, message: e.message }); }
-      return json(res, 202, { ok: true, slug, port, message: 'gestartet auf :' + port });
+      return json(res, 202, { ok: true, slug, port, message: 'started on :' + port });
     }
     if (method === 'POST' && p === '/api/v1/universe/stop') {
       const body = await readBody(req);
