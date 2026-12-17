@@ -84,6 +84,16 @@ http://127.0.0.1:4900/
 
 On first run the **setup wizard** walks you through the port + optional demo services and shows your **token**. Do not edit anything by hand.
 
+**First-time setup, step by step** (defaults are fine):
+
+1. Keep port **4900**, leave the demo services ticked (two harmless sample services you can start/stop), leave the search folders empty, tap **Finish setup**.
+
+   ![Setup form](docs/setup-1-port.jpg)
+
+2. Your **access token** is shown once and is already stored in this browser. Copy it somewhere safe — it protects start/stop/install actions. Then tap **Go to dashboard**.
+
+   ![Setup complete](docs/setup-2-token.jpg)
+
 > **Galaxy Fold tip:** The dashboard is optimized for foldable displays and adapts to the unfolded screen.
 
 ---
@@ -98,7 +108,7 @@ On first run the **setup wizard** walks you through the port + optional demo ser
 
 ## Install more tools (Universe launcher)
 
-In the dashboard under **Universe** you see the catalog ([CATALOG.md](CATALOG.md)). Each tool offers *Install / Start / Stop / Remove*. **Install** downloads the tool's public repository from GitHub (`git clone --depth 1`, no shell, no login) into `~/.local/share/synth/sources/` and runs its `install.sh`. This needs internet and `git` (`pkg install git`). If the download fails, the dashboard shows the exact command to run by hand. CONTROL has the fixed port **4900**; all installable tools run in the **49xx series** (4910 +), which you can freely adjust in the **Settings** area.
+In the dashboard under **Universe** you see the catalog ([CATALOG.md](CATALOG.md)). Each tool offers *Install / Start / Stop / Remove*. **Install** downloads the tool's public repository from GitHub (`git clone --depth 1`, no shell, no login) into `~/.local/share/synth/sources/` and runs its `install.sh`. This needs internet and `git` (`pkg install git`). If the download fails, the dashboard shows the exact command to run by hand. CONTROL has the fixed port **4900**; all installable tools run in the **49xx series** (4910 +), which you can freely adjust in the **Settings** area. Ports of tools that are planned but not yet published stay reserved, so you will see gaps in the series (e.g. 4914 → 4918).
 
 ## Update / uninstall
 

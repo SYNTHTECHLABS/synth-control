@@ -196,7 +196,7 @@ html[data-theme="jarvis"] #toast{background:#0a1b2e}
       <p id="uniTag">Build your own mobile infrastructure.</p>
     </div>
     <div class="steps">
-      <div class="step"><b><span class="n">1</span>Token</b>Paste the token above.</div>
+      <div class="step"><b><span class="n">1</span>Token</b>Your token is already saved in this browser. If asked, paste it.</div>
       <div class="step"><b><span class="n">2</span>Choose a tool</b>Pick an app from the catalog.</div>
       <div class="step"><b><span class="n">3</span>Install</b>One tap — runs locally on your device.</div>
       <div class="step"><b><span class="n">4</span>Start &amp; open</b>On the 49xx port you choose.</div>
@@ -249,7 +249,7 @@ function needTok(){if(!TOKEN){$('tokbar').style.display='block';toast('Token req
 
 /* Theme */
 (function(){var t='architekt';try{t=localStorage.getItem('synth_control_theme')||'architekt'}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
-function themeLabel(){var t=document.documentElement.getAttribute('data-theme');$('themeBtn').textContent=t==='jarvis'?'◐ Jarvis':'◐ Architekt'}
+function themeLabel(){var t=document.documentElement.getAttribute('data-theme');$('themeBtn').textContent=t==='jarvis'?'◐ Jarvis':'◐ Architect'}
 $('themeBtn').onclick=function(){var cur=document.documentElement.getAttribute('data-theme');var nx=cur==='jarvis'?'architekt':'jarvis';document.documentElement.setAttribute('data-theme',nx);try{localStorage.setItem('synth_control_theme',nx)}catch(e){}themeLabel()};
 themeLabel();
 
@@ -294,7 +294,7 @@ function loadUniverse(){
     $('catalog').innerHTML=html||'<div class="empty">Catalog empty.</div>';
     var inst=d.apps.filter(function(a){return a.installed&&!a.core}).length;
     var run=d.apps.filter(function(a){return a.running&&!a.core}).length;
-    $('kpis').innerHTML='<div class="kpi"><b>'+(d.apps.length-1)+'</b>Tools</div><div class="kpi"><b>'+inst+'</b>installed</div><div class="kpi"><b>'+run+'</b>active</div><div class="kpi">Series <b>'+d.portSeriesBase+'</b></div>';
+    $('kpis').innerHTML='<div class="kpi"><b>'+(d.apps.length-1)+'</b>installable tools</div><div class="kpi"><b>'+inst+'</b>installed</div><div class="kpi"><b>'+run+'</b>active</div><div class="kpi">Series <b>'+d.portSeriesBase+'</b></div>';
   }).catch(function(){$('catalog').innerHTML='<div class="empty">Catalog unreachable.</div>'});
 }
 window.uOpen=function(port){window.open('http://127.0.0.1:'+port+'/','_blank')};
