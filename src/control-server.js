@@ -22,7 +22,7 @@ const { spawn } = require('child_process');
 const discover = require('./discover');
 
 const APP = 'SYNTH.CONTROL';
-const VERSION = '0.5.0';
+const VERSION = '0.5.1';
 const SCHEMA = 'synth-control-registry/2';
 
 // ---- Paths (Blueprint 3.3) ----
@@ -399,6 +399,11 @@ function startServer() {
       let dir = bundleDir(a.repo);
       let script = path.join(dir, 'install.sh');
       let log = '';
+      if (fs.existsSync(script) && fs.existsSync(path.join(dir, '.git'))) {
+        // Already downloaded earlier: refresh to the latest published version (best effort — offline just keeps the local copy).
+        const g = await runGit(['pull', '--ff-only', '-q'], dir);
+        log = g.code === 0 ? 'Updated source from GitHub.\n\n' : 'Could not refresh source (offline?) — using the local copy.\n\n';
+      }
       if (!fs.existsSync(script)) {
         // Fetch the bundle from GitHub (public repo, plain https, argv-only git — no shell).
         const url = 'https://github.com/' + owner + '/' + a.repo + '.git';

@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/) · SemVer.
 
+## [0.5.1] — 2026-12-19
+
+### Fixed
+- Installing a tool that was downloaded earlier now refreshes its source first (`git pull --ff-only`), so a repeated Install picks up the latest published version instead of a stale copy.
+
 ## [0.5.0] — 2026-12-17
 
 ### Changed
