@@ -2,7 +2,7 @@
  * SYNTH · Intro  v1.0.0
  * Die Kaltstart-Animation von synthtechlabs.com als eigenständiger Baustein (Web Component).
  * Herausgelöst aus SYNTH · SIGNAL (site/js/film.js und site/css/film.css, Fassung v6)
- * von Claude Code Desktop am 18.12.2026.
+ * Fassung vom 18.12.2026.
  *
  * Ohne Abhängigkeiten und ohne Aufrufe nach außen: Logo, Ton und Schriften kommen aus ./assets/.
  * Gespeichert wird nur sessionStorage[storage-key] = "1" (Intro in dieser Sitzung gesehen).
