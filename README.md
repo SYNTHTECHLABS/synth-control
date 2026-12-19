@@ -2,7 +2,7 @@
 
 # SYNTH.CONTROL
 
-**Project page:** [synthtechlabs.github.io/projects/control](https://synthtechlabs.github.io/projects/control/) · **All SYNTH.UNIVERSE tools:** [synthtechlabs.github.io](https://synthtechlabs.github.io/)
+**Project page:** [synthtechlabs.github.io/projects/control](https://synthtechlabs.github.io/projects/control/) · **All SYNTH.UNIVERSE tools:** [synthtechlabs.github.io](https://synthtechlabs.github.io/) · **Help:** [support](https://synthtechlabs.github.io/support/)
 
 **Android Control Center** — manage your local Termux services, background processes and automations from a central dashboard, right on your smartphone. From here you also install and control the other SYNTH tools.
 
@@ -136,6 +136,17 @@ User data lives separately from the program:
 ```bash
 bash tests/smoke.sh    # isolated environment: setup→token→start→status→stop
 ```
+
+<!-- credits -->
+## Credits
+
+SYNTH.CONTROL builds on the work of these projects. Thank you!
+
+- [Termux](https://termux.dev/) — Termux contributors
+- [Node.js](https://nodejs.org/) — OpenJS Foundation
+
+All credits: [synthtechlabs.github.io/credits/](https://synthtechlabs.github.io/credits/). Names and logos belong to their owners; this project is independent and not affiliated with them.
+<!-- /credits -->
 
 ## License
 
