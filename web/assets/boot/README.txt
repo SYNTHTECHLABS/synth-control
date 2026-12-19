@@ -1,25 +1,19 @@
-SYNTH.CONTROL — boot intro assets
-=================================
+SYNTH.CONTROL — boot intro
+==========================
 
-Drop your intro here. Everything is optional; if nothing is present the
-dashboard just loads normally (no intro).
+The dashboard plays the SYNTH cold-start animation from synthtechlabs.com:
 
-1) Image sequence (plays in order, then the logo as the finale):
-     web/assets/boot/frame-01.jpg
-     web/assets/boot/frame-02.jpg
-     web/assets/boot/frame-03.jpg
-     ... (frame-01 .. frame-24, extensions: jpg / jpeg / png / webp)
-   Numbering must be zero-padded and contiguous (stops at the first gap).
-   The existing logo (web/assets/logo.jpg) is appended automatically as the
-   LAST frame — do not add it here.
+  web/assets/synth-intro/synth-intro.js   Web Component <synth-intro>, no dependencies
+  web/assets/synth-intro/assets/          logo.png, intro.mp3, fonts/
 
-2) Sound (plays during the intro):
-     web/assets/boot.mp3     (keep it small — a "mini" clip)
+The former image sequence (web/assets/boot/frame-01.. and web/assets/boot.mp3)
+is no longer used; files left in this folder are ignored.
 
-Timing/behaviour is in web/dashboard.html (SEQ_MS per frame, HOLD_MS on the
-logo). The intro shows once per browser session; tap the header logo to replay.
-URL overrides: ?boot=1 forces it, ?boot=0 disables it.
-
-Sound note: Chrome blocks autoplay-with-sound until a gesture. The intro tries
-sound immediately (works if you allow Sound for 127.0.0.1 in Chrome site
-settings, or in a WebView/PWA); otherwise sound starts on the first touch.
+Behaviour (attributes of <synth-intro> in web/dashboard.html):
+- shows once per browser session; ?boot=1 forces it, ?boot=0 skips it
+- tap the header logo to replay it in place
+- "Enter" continues with sound (intro.mp3); without a tap it continues
+  silently 3.4 s after READY
+- Escape or "Skip intro" closes it at once
+- with "reduce motion" switched on in the system, it is not shown
+- the boot log lines are decoration, not live service status

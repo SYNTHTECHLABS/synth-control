@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/) · SemVer.
 
+## [Unreleased]
+
+### Changed
+- **New boot intro.** The image-sequence intro (`web/assets/boot/frame-NN`, `web/assets/boot.mp3`) is replaced by the SYNTH cold-start animation from synthtechlabs.com (`web/assets/synth-intro/`, a zero-dependency Web Component): HUD rings, progress and boot log; "Enter" continues with sound; the logo then dissolves into light that flies into the header logo. Still once per browser session, `?boot=1` / `?boot=0`, tap the header logo to replay. Sound now starts only after the tap on "Enter" (no autoplay attempt). Not shown when the system asks for reduced motion.
+
 ## [0.5.1] — 2026-12-19
 
 ### Fixed
