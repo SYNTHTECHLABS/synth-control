@@ -1,5 +1,7 @@
 # SYNTH.CONTROL
 
+**Project page:** [synthtechlabs.github.io/projects/control](https://synthtechlabs.github.io/projects/control/) · **All SYNTH.UNIVERSE tools:** [synthtechlabs.github.io](https://synthtechlabs.github.io/)
+
 **Android Control Center** — manage your local Termux services, background processes and automations from a central dashboard, right on your smartphone. From here you also install and control the other SYNTH tools.
 
 > Part of **SYNTH.UNIVERSE** · *Build your own mobile infrastructure.*
