@@ -25,3 +25,5 @@ jobs:
           if grep -RInE "(token\"?\s*[:=]\s*\"[0-9a-f]{32,})|BEGIN (RSA|OPENSSH) PRIVATE KEY" --include='*.json' --include='*.js' . ; then
             echo "Possible secret found"; exit 1; fi
           echo "ok"
+      - name: Setup takes effect without restart
+        run: mkdir -p ~/.cache && bash tests/setup-live.sh

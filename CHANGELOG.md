@@ -10,6 +10,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · SemVer.
 - README: step-by-step setup with screenshots (browser chrome cropped, token blurred); note on reserved ports.
 - Remaining German server messages translated (`started`, `Concept app — no installation`, `ERROR:`).
 
+### Added
+- `tests/setup-live.sh` regression test (setup must take effect without a restart), run in CI.
+
 ### Fixed
 - Dashboard wording: theme button "Architekt" → "Architect"; onboarding step 1 no longer says "paste the token above" (the token is already stored in the browser after setup); KPI label "Tools" → "installable tools".
 - **CLI printed/checked the wrong port (3030).** `synth-control start|status|doctor` fell back to 3030 before setup. It now uses config port > `SYNTH_CONTROL_PORT` > 4900, like the server. `BLUEPRINT.md` corrected as well.
