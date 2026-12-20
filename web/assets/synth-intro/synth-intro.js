@@ -56,7 +56,7 @@
 
   /* Protokollzeilen der Website (Szene 00) */
   const LINES = [
-    'SYNTH//BIOS 2025 · cold start',
+    'SYNTH//BIOS 2016 · cold start',
     'CPU  architect.core ........... OK',
     'BUS  signal.trace ............. OK',
     'NET  signal.node .............. OK',
