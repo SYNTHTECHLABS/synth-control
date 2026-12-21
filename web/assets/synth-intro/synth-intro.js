@@ -139,7 +139,7 @@
 .hud-logo { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.2); }
 @keyframes core-in { from { opacity: 0; transform: scale(.6); filter: brightness(3) blur(8px); } }
 .hud-pct {
-  position: absolute; left: 50%; bottom: 16.5%; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: 14.5%; transform: translateX(-50%);
   font: 700 15px/1 var(--f-disp); letter-spacing: .2em; color: var(--glow);
 }
 .hud-pct small { font-size: 10px; margin-left: 3px; opacity: .7; }
