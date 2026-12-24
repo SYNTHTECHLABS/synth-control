@@ -22,7 +22,7 @@ const { spawn } = require('child_process');
 const discover = require('./discover');
 
 const APP = 'SYNTH.CONTROL';
-const VERSION = '0.6.0';
+const VERSION = '0.7.0';
 const SCHEMA = 'synth-control-registry/2';
 
 // ---- Paths (Blueprint 3.3) ----
@@ -56,6 +56,15 @@ function nowIso() { return new Date().toISOString(); }
 function loadConfig() { return readJson(CONFIG_FILE, null); }
 function saveConfig(cfg) { writeJson(CONFIG_FILE, cfg, 0o600); }
 function makeToken() { return crypto.randomBytes(24).toString('hex'); }
+// Display name for the boot intro ("USR  <name> ... FOUND"). Chosen in the setup wizard, purely cosmetic.
+const DEFAULT_USER = 'operator';
+function cleanUser(v) {
+  return String(v == null ? '' : v).normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20).trim();
+}
+function userLine(name) {
+  const n = (cleanUser(name) || DEFAULT_USER).toLowerCase().replace(/\u0307/g, '').replace(/ /g, '.');
+  return 'USR  ' + n + ' ' + '.'.repeat(Math.max(3, 25 - n.length)) + ' FOUND';
+}
 function currentRoots() { const c = loadConfig() || {}; return (Array.isArray(c.discoverRoots) && c.discoverRoots.length) ? c.discoverRoots : discover.DEFAULT_ROOTS; }
 
 // ---- Universe launcher: catalog + installation of blueprint bundles ----
@@ -258,6 +267,14 @@ function sendFile(res, file, type) {
     res.end(buf);
   } catch (e) { json(res, 404, { ok: false, message: 'not found' }); }
 }
+function sendDashboard(res, cfg) {
+  try {
+    // cleanUser() only lets letters, digits, space . _ - through, so the line is safe to place in HTML
+    const html = fs.readFileSync(path.join(WEB_DIR, 'dashboard.html'), 'utf8').replace('{{USER_LINE}}', () => userLine(cfg && cfg.userName));
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-frame-options': 'DENY', 'x-content-type-options': 'nosniff' });
+    res.end(html);
+  } catch (e) { json(res, 404, { ok: false, message: 'not found' }); }
+}
 function readBody(req) {
   return new Promise((resolve) => {
     let raw = ''; let size = 0;
@@ -322,6 +339,7 @@ function startServer() {
         const token = makeToken();
         const newCfg = { schema: 'synth-control-config/1', port: Number(body.port) || PORT, bind: '127.0.0.1', token, created: nowIso() };
         if (Array.isArray(body.discoverRoots) && body.discoverRoots.length) newCfg.discoverRoots = body.discoverRoots.filter(x => typeof x === 'string').slice(0, 20);
+        const userName = cleanUser(body.userName); if (userName) newCfg.userName = userName;
         saveConfig(newCfg);
         // create demo services if requested and the registry is empty
         const reg = loadRegistry();
@@ -343,7 +361,7 @@ function startServer() {
       if (!tokenOk(tok, cfg.token)) return json(res, 401, { ok: false, message: 'Token missing or wrong' });
     }
 
-    if (method === 'GET' && p === '/') return sendFile(res, path.join(WEB_DIR, 'dashboard.html'), 'text/html; charset=utf-8');
+    if (method === 'GET' && p === '/') return sendDashboard(res, cfg);
     if (method === 'GET' && p === '/api/v1/status') return json(res, 200, await allStatus());
 
     if (method === 'GET' && p === '/api/v1/services') return json(res, 200, loadRegistry());
@@ -363,13 +381,14 @@ function startServer() {
     // ---- Config (discovery roots) ----
     if (method === 'GET' && p === '/api/v1/config') {
       const c = loadConfig() || {};
-      return json(res, 200, { ok: true, port: c.port, discoverRoots: currentRoots(), universeBase: universeBase(), universeSource: universeSource(), portSeriesBase: portSeriesBase(), appPorts: c.appPorts || {} });
+      return json(res, 200, { ok: true, port: c.port, userName: c.userName || '', discoverRoots: currentRoots(), universeBase: universeBase(), universeSource: universeSource(), portSeriesBase: portSeriesBase(), appPorts: c.appPorts || {} });
     }
     if (method === 'POST' && p === '/api/v1/config') {
       const body = await readBody(req);
       if (!body) return json(res, 400, { ok: false, message: 'invalid body' });
       const c = loadConfig() || {};
       if (Array.isArray(body.discoverRoots)) c.discoverRoots = body.discoverRoots.filter(x => typeof x === 'string' && x.trim()).slice(0, 20);
+      if (typeof body.userName === 'string') { const n = cleanUser(body.userName); if (n) c.userName = n; else delete c.userName; }
       if (typeof body.universeBase === 'string' && body.universeBase.trim()) c.universeBase = body.universeBase.trim();
       if (typeof body.universeSource === 'string' && body.universeSource.trim()) c.universeSource = body.universeSource.trim();
       if (body.portSeriesBase != null) { const n = Number(body.portSeriesBase); if (Number.isInteger(n) && n >= 1024 && n <= 65000) c.portSeriesBase = n; }
@@ -382,7 +401,7 @@ function startServer() {
         c.appPorts = ap;
       }
       saveConfig(c);
-      return json(res, 200, { ok: true, discoverRoots: currentRoots(), universeBase: universeBase(), universeSource: universeSource(), portSeriesBase: portSeriesBase(), appPorts: c.appPorts || {} });
+      return json(res, 200, { ok: true, userName: c.userName || '', discoverRoots: currentRoots(), universeBase: universeBase(), universeSource: universeSource(), portSeriesBase: portSeriesBase(), appPorts: c.appPorts || {} });
     }
 
     // ---- Universe-Launcher ----

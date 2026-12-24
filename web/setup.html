@@ -16,7 +16,7 @@ body{margin:0;background:radial-gradient(1000px 500px at 80% -10%,#10241d,transp
 h1{font-size:22px;margin:16px 0 4px}.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
 label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-input[type=number]{width:100%;background:#050b09;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font-size:16px;font-family:inherit}
+input[type=number],input[type=text]{width:100%;background:#050b09;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font-size:16px;font-family:inherit}
 .row{display:flex;align-items:center;gap:10px;margin-top:12px}
 .row input{width:20px;height:20px;accent-color:var(--green)}
 .btn{appearance:none;border:none;border-radius:12px;padding:14px;font-weight:800;font-size:15px;width:100%;margin-top:8px;color:#06130d;background:linear-gradient(90deg,var(--green),#2fd3c6)}
@@ -49,7 +49,13 @@ code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}
       <textarea id="roots" placeholder="~/synth/apps&#10;~/synthlog-core" style="width:100%;min-height:72px;background:#050b09;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font-size:14px;font-family:ui-monospace,monospace"></textarea>
     </div>
     <div class="card">
-      <div class="step">Step 3 · Finish</div>
+      <div class="step">Step 3 · Your name</div>
+      <p style="font-size:14px;color:var(--muted)">Shown in the start animation. It stays on this device. Optional, you can change it later under Settings.</p>
+      <label for="uname">Name</label>
+      <input type="text" id="uname" maxlength="20" autocomplete="off" placeholder="operator">
+    </div>
+    <div class="card">
+      <div class="step">Step 4 · Finish</div>
       <p style="font-size:14px;color:var(--muted)">On finishing, an <b>access token</b> is generated. It protects all mutating actions (start/stop). Keep it safe.</p>
       <button class="btn" id="go">Finish setup</button>
     </div>
@@ -71,7 +77,7 @@ var $=function(s){return document.getElementById(s)};
 $('go').onclick=function(){
   $('go').disabled=true;$('go').textContent='…';
   fetch('/api/v1/setup',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({port:Number($('port').value),installDemo:$('demo').checked,discoverRoots:$('roots').value.split('\n').map(function(s){return s.trim()}).filter(Boolean)})})
+    body:JSON.stringify({port:Number($('port').value),installDemo:$('demo').checked,userName:$('uname').value,discoverRoots:$('roots').value.split('\n').map(function(s){return s.trim()}).filter(Boolean)})})
   .then(function(r){return r.json()}).then(function(d){
     if(!d.ok){$('go').disabled=false;$('go').textContent='Finish setup';alert(d.message||'Error');return}
     try{localStorage.setItem('synth_control_token',d.token)}catch(e){}

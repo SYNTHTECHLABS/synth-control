@@ -3,5 +3,6 @@
   "schema": "synth-control-config/1",
   "port": 4900,
   "bind": "127.0.0.1",
+  "userName": "operator",
   "token": "<generated-during-setup>"
 }

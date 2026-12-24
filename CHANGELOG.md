@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/) · SemVer.
 
+## [0.7.0] — 2026-12-25
+
+### Added
+- **Your own name in the start animation.** The setup wizard asks for a display name (optional, max. 20 characters); the intro then shows `USR  your.name … FOUND`. It can be changed later under Settings and stays on the device. Without a name the intro shows `operator`.
+
+### Changed
+- Catalog and README no longer carry a maturity label; the README says what was tested instead.
+
 ## [0.6.0] — 2026-12-25
 
 ### Changed

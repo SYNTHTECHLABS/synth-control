@@ -63,7 +63,7 @@
     'LAB  galaxy.fold / termux ..... OK',
     'MOD  shopify · wordpress · api  OK',
     'SEC  loopback-only ............ OK',
-    'USR  salih.kurtlar ............ FOUND'
+    'USR  operator ................. FOUND'
   ];
 
   /* ─── Darstellung (im Shadow DOM, wirkt nicht auf die Seite) ─── */

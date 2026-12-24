@@ -104,7 +104,7 @@ html[data-theme="jarvis"] #toast{background:#0a1b2e}
     <li>SRV  synth.control ............ OK</li>
     <li>LAB  galaxy.fold / termux ..... OK</li>
     <li>UI   universe.dashboard ....... OK</li>
-    <li>USR  salih.kurtlar ............ FOUND</li>
+    <li>{{USER_LINE}}</li>
   </ol>
 </synth-intro>
 <script>window.synthReplayBoot=function(){var i=document.querySelector('synth-intro');if(i)i.replay();};</script>
@@ -154,6 +154,12 @@ html[data-theme="jarvis"] #toast{background:#0a1b2e}
 
   <!-- SETTINGS -->
   <div class="view" id="view-set">
+    <div class="set">
+      <h3>Your name</h3>
+      <p>Shown in the start animation. Stays on this device. Leave empty for "operator".</p>
+      <input type="text" class="wide" id="userName" maxlength="20" autocomplete="off" placeholder="operator">
+      <button class="btn primary" style="margin-top:10px" onclick="saveUser()">Save name</button>
+    </div>
     <div class="set">
       <h3>Port series</h3>
       <p>SYNTH.CONTROL has the fixed port <b id="ctrlPort">4900</b>. All installable tools sit in the series above it. Here you set the base — each tool gets base + position (e.g. base 4910 → 4910, 4911, 4912 …).</p>
@@ -267,7 +273,7 @@ window.importOne=function(id){if(needTok())return;fetch('/api/v1/discover/import
 /* ===== SETTINGS ===== */
 function loadSettings(){
   fetch('/api/v1/config',{headers:hdr()}).then(function(r){return r.json()}).then(function(c){CFG=c;
-    $('seriesBase').value=c.portSeriesBase||4910;$('uBase').value=c.universeBase||'';$('uSource').value=c.universeSource||'';
+    $('userName').value=c.userName||'';$('seriesBase').value=c.portSeriesBase||4910;$('uBase').value=c.universeBase||'';$('uSource').value=c.universeSource||'';
     // Per-tool fields from the catalog
     fetch('/api/v1/universe').then(function(r){return r.json()}).then(function(u){$('ctrlPort').textContent=u.controlPort||4900;
       var rows=u.apps.filter(function(a){return !a.core}).sort(function(x,y){return(x.order||99)-(y.order||99)}).map(function(a){
@@ -277,6 +283,8 @@ function loadSettings(){
       $('portFields').innerHTML=rows||'<div class="empty">—</div>';
     });
   }).catch(function(){toast('Config not loadable',1)})}
+window.saveUser=function(){if(needTok())return;
+  fetch('/api/v1/config',{method:'POST',headers:hdr(),body:JSON.stringify({userName:$('userName').value})}).then(function(r){return r.json()}).then(function(d){toast(d.ok?'Name saved ✓ (reload to see it in the intro)':(d.message||'Error'),!d.ok);if(d.ok)$('userName').value=d.userName||''}).catch(function(){toast('Connection error',1)})};
 window.saveSeries=function(){if(needTok())return;var n=Number($('seriesBase').value);
   fetch('/api/v1/config',{method:'POST',headers:hdr(),body:JSON.stringify({portSeriesBase:n})}).then(function(r){return r.json()}).then(function(d){toast(d.ok?'Series saved ✓':'Error',!d.ok);loadSettings()}).catch(function(){toast('Connection error',1)})};
 window.savePorts=function(){if(needTok())return;var ap={};document.querySelectorAll('#portFields input[data-slug]').forEach(function(i){var v=i.value.trim();if(v)ap[i.getAttribute('data-slug')]=Number(v)});

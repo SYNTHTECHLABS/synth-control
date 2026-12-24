@@ -7,7 +7,7 @@
 **Android Control Center** — manage your local Termux services, background processes and automations from a central dashboard, right on your smartphone. From here you also install and control the other SYNTH tools.
 
 > Part of **SYNTH.UNIVERSE** · *Build your own mobile infrastructure.*
-> Status: **ALPHA** — install, setup and one-tap tool install were tested end-to-end in an isolated sandbox on a Galaxy Fold 7 (Termux, Node 24). Not yet field-tested on other devices; more screenshots to follow.
+> Tested: install, setup and one-tap tool install were tested end-to-end in an isolated sandbox on a Galaxy Fold 7 (Termux, Node 24). Not yet field-tested on other devices; more screenshots to follow.
 
 <p align="center">
   <img src="web/assets/logo.jpg" alt="SYNTH Logo" width="120">
@@ -90,7 +90,7 @@ On first run the **setup wizard** walks you through the port + optional demo ser
 
 **First-time setup, step by step** (defaults are fine):
 
-1. Keep port **4900**, leave the demo services ticked (two harmless sample services you can start/stop), leave the search folders empty, tap **Finish setup**.
+1. Keep port **4900**, leave the demo services ticked (two harmless sample services you can start/stop), leave the search folders empty, enter your name for the start animation if you like, tap **Finish setup**.
 
    ![Setup form](docs/setup-1-port.jpg)
 

@@ -15,17 +15,17 @@ The catalog is the single source at [`universe/catalog.json`](universe/catalog.j
 
 ## The catalog (9 entries)
 
-| Tool | Port* | Category | What it does | Status |
-|---|---|---|---|---|
-| 🛰️ **SYNTH.CONTROL** | **4900 fixed** | Control | Foundation/launcher: install/start/stop/remove, ports, theme | alpha |
-| 💾 **SYNTH.BACKUP** | 4910 | Operations | tar.gz backups, SHA256, safe restore without data loss | alpha |
-| ✨ **SYNTH.GEMINI GATEWAY** | 4911 | AI | Secure gateway to the Gemini CLI (read-only plan mode) | alpha |
-| 🧱 **SYNTH.APPBUILDER** | 4912 | AI | Store URL → installable, signed Android APK/AAB (Gradle + signing run locally) | alpha |
-| 🔗 **SYNTH.TASKER BRIDGE** | 4913 | Operations | Android/Tasker ↔ Universe: broadcasts, import folder | alpha |
-| ❤️‍🩹 **SYNTH.HEALTH** | 4914 | Operations | Watchdog across all services, alerts via Tasker | alpha |
-| 💳 **SYNTH.PAYPAL SYNC** | 4918 | Business | Shopify tracking numbers → PayPal (demo mode; live push only after confirmation) | alpha · sensitive |
-| 🧩 **SYNTH.TASKER GEN** | 4921 | AI | Generate importable Tasker tasks via the Gemini CLI (review, confirm-save) | alpha |
-| 🤖 **SYNTH.CLAUDE BRIDGE** | 4922 | Operations | Two-way Tasker ↔ Claude Code link: broadcasts, inbox, ready-to-import Tasker profiles | alpha |
+| Tool | Port* | Category | What it does |
+|---|---|---|---|
+| 🛰️ **SYNTH.CONTROL** | **4900 fixed** | Control | Foundation/launcher: install/start/stop/remove, ports, theme |
+| 💾 **SYNTH.BACKUP** | 4910 | Operations | tar.gz backups, SHA256, safe restore without data loss |
+| ✨ **SYNTH.GEMINI GATEWAY** | 4911 | AI | Secure gateway to the Gemini CLI (read-only plan mode) |
+| 🧱 **SYNTH.APPBUILDER** | 4912 | AI | Store URL → installable, signed Android APK/AAB (Gradle + signing run locally) |
+| 🔗 **SYNTH.TASKER BRIDGE** | 4913 | Operations | Android/Tasker ↔ Universe: broadcasts, import folder |
+| ❤️‍🩹 **SYNTH.HEALTH** | 4914 | Operations | Watchdog across all services, alerts via Tasker |
+| 💳 **SYNTH.PAYPAL SYNC** | 4918 | Business | Shopify tracking numbers → PayPal (demo mode; live push only after confirmation) · handles sensitive data |
+| 🧩 **SYNTH.TASKER GEN** | 4921 | AI | Generate importable Tasker tasks via the Gemini CLI (review, confirm-save) |
+| 🤖 **SYNTH.CLAUDE BRIDGE** | 4922 | Operations | Two-way Tasker ↔ Claude Code link: broadcasts, inbox, ready-to-import Tasker profiles |
 
 *Port = default of the 49xx series (base 4910 + position). CONTROL always stays 4900.
 

@@ -1,7 +1,7 @@
 schema: 1
 id: synth-control
 name: SYNTH.CONTROL
-version: 0.6.0
+version: 0.7.0
 category: infrastructure
 runtime: termux
 standalone: true
@@ -23,6 +23,5 @@ permissions:
   root: false
   network_outbound: false   # binds loopback only; starts local services
 release:
-  status: alpha
   visibility: private
   license: Apache-2.0

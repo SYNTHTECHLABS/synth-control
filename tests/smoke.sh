@@ -24,7 +24,7 @@ pass "Server running (setup mode)"
 H=$(curl -s "http://127.0.0.1:$PORT/api/v1/health"); echo "$H" | grep -q '"setup":true' && pass "health reports setup" || fail "health setup flag"
 
 # Finish setup (with demo services)
-R=$(curl -s -X POST "http://127.0.0.1:$PORT/api/v1/setup" -H 'Content-Type: application/json' -d "{\"port\":$PORT,\"installDemo\":true}")
+R=$(curl -s -X POST "http://127.0.0.1:$PORT/api/v1/setup" -H 'Content-Type: application/json' -d "{\"port\":$PORT,\"installDemo\":true,\"userName\":\"Grace Hopper\"}")
 TOKEN=$(echo "$R" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{console.log(JSON.parse(s).token)}catch(e){console.log('')}})")
 [ -n "$TOKEN" ] && pass "Setup returned token" || fail "no token"
 
@@ -34,6 +34,17 @@ setsid nohup node "$SERVER" >"$TMP/server2.log" 2>&1 < /dev/null &
 SRV=$!
 wait_port "$PORT" || { fail "Restart failed"; cat "$TMP/server2.log"; kill $SRV 2>/dev/null; exit 1; }
 curl -s "http://127.0.0.1:$PORT/api/v1/health" | grep -q '"setup":false' && pass "Normal operation active" || fail "not in normal operation"
+
+# Display name in the boot intro: default, save, clean-up of unsafe characters, token required
+page(){ curl -s "http://127.0.0.1:$PORT/"; }
+page | grep -q '<li>USR  grace.hopper \.* FOUND</li>' && pass "name from setup shown in intro" || fail "name from setup"
+curl -s -X POST "http://127.0.0.1:$PORT/api/v1/config" -H "X-Synth-Token: $TOKEN" -H 'Content-Type: application/json' -d '{"userName":""}' >/dev/null
+page | grep -q '<li>USR  operator \.* FOUND</li>' && pass "intro shows default name" || fail "intro default name"
+C=$(curl -s -o /dev/null -w '%{http_code}' -X POST "http://127.0.0.1:$PORT/api/v1/config" -H 'Content-Type: application/json' -d '{"userName":"x"}')
+[ "$C" = "401" ] && pass "name change without token rejected (401)" || fail "name change without token (got $C)"
+curl -s -X POST "http://127.0.0.1:$PORT/api/v1/config" -H "X-Synth-Token: $TOKEN" -H 'Content-Type: application/json' -d '{"userName":"  Ada <b>$& Lovelace "}' >/dev/null
+page | grep -q '<li>USR  ada.b.lovelace \.* FOUND</li>' && pass "own name shown, unsafe characters removed" || fail "own name in intro"
+page | grep -q '{{USER_LINE}}' && fail "placeholder left in page" || pass "no placeholder left"
 
 # Start must fail without a token
 C=$(curl -s -o /dev/null -w '%{http_code}' -X POST "http://127.0.0.1:$PORT/api/v1/service/demo-clock/start")

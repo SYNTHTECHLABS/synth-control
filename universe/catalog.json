@@ -17,55 +17,55 @@
       "slug": "control", "name": "SYNTH.CONTROL", "port": 4900, "fixedPort": true, "core": true, "category": "control",
       "tagline": "The control center — installs, starts and manages all tools.",
       "summary": "Universe launcher on fixed port 4900: catalog, one-tap install, removal, port settings and a design switch (SYNTH-Architekt ⇄ Jarvis).",
-      "status": "alpha", "risk": "normal", "repo": "synth-control", "icon": "🛰️", "order": 1
+      "risk": "normal", "repo": "synth-control", "icon": "🛰️", "order": 1
     },
     {
       "slug": "backup", "name": "SYNTH.BACKUP", "seriesIndex": 0, "port": 4910, "category": "ops",
       "tagline": "Back up, verify, restore — without data loss.",
       "summary": "Local tar.gz backups with SHA256 manifest and retention. Restore always into a separate directory, never overwriting. No delete-sync.",
-      "status": "alpha", "risk": "normal", "repo": "synth-backup", "icon": "💾", "order": 2
+      "risk": "normal", "repo": "synth-backup", "icon": "💾", "order": 2
     },
     {
       "slug": "gemini-gateway", "name": "SYNTH.GEMINI GATEWAY", "seriesIndex": 1, "port": 4911, "category": "ai",
       "tagline": "A safe gateway to the Gemini CLI.",
       "summary": "A job queue in front of the locally installed Gemini CLI (read-only plan mode), 429 cooldown, token-protected. Stores no keys.",
-      "status": "alpha", "risk": "normal", "repo": "synth-gemini-gateway", "icon": "✨", "order": 3
+      "risk": "normal", "repo": "synth-gemini-gateway", "icon": "✨", "order": 3
     },
     {
       "slug": "appbuilder", "name": "SYNTH.APPBUILDER", "seriesIndex": 2, "port": 4912, "category": "infrastructure",
       "tagline": "Store URL in, signed Android APK out — local.",
       "summary": "Turns a Shopify/https store URL into an installable, signed APK/AAB: WebView wrapper template, bundled Gradle, sign + verify + export. Needs a device Android toolchain (see docs/REQUIREMENTS.md); keystores stay local, never in the repo.",
-      "status": "alpha", "risk": "normal", "repo": "synth-appbuilder", "icon": "🧱", "order": 4
+      "risk": "normal", "repo": "synth-appbuilder", "icon": "🧱", "order": 4
     },
     {
       "slug": "tasker-bridge", "name": "SYNTH.TASKER BRIDGE", "seriesIndex": 3, "port": 4913, "category": "ops",
       "tagline": "Android & Tasker talk to the universe.",
       "summary": "A bridge between Tasker/Android intents and the SYNTH services: broadcasts (allowlist), import folder, boot hooks.",
-      "status": "alpha", "risk": "normal", "repo": "synth-tasker-bridge", "icon": "🔗", "order": 5
+      "risk": "normal", "repo": "synth-tasker-bridge", "icon": "🔗", "order": 5
     },
     {
       "slug": "health", "name": "SYNTH.HEALTH", "seriesIndex": 4, "port": 4914, "category": "ops",
       "tagline": "A watchdog over all services.",
       "summary": "Health checks and a watchdog for the universe services: pings endpoints, detects outages, optionally alerts via Tasker broadcast.",
-      "status": "alpha", "risk": "normal", "repo": "synth-health", "icon": "❤️‍🩹", "order": 6
+      "risk": "normal", "repo": "synth-health", "icon": "❤️‍🩹", "order": 6
     },
     {
       "slug": "paypal-sync", "name": "SYNTH.PAYPAL SYNC", "seriesIndex": 8, "port": 4918, "category": "business",
       "tagline": "Payments and shop in lockstep.",
       "summary": "Tracking sync Shopify → PayPal (Add Tracking) with a setup wizard. Demo mode without network; live mode with your own keys. Write actions only after confirmation.",
-      "status": "alpha", "risk": "sensitive", "repo": "synth-paypal-sync", "icon": "💳", "order": 10
+      "risk": "sensitive", "repo": "synth-paypal-sync", "icon": "💳", "order": 10
     },
     {
       "slug": "tasker-gen", "name": "SYNTH.TASKER GEN", "seriesIndex": 11, "port": 4921, "category": "ai",
       "tagline": "Turn plain language into importable Tasker tasks.",
       "summary": "Generate Tasker tasks with your own Gemini CLI (read-only), review, then confirm-save a .tsk.xml into the Tasker import folder. Requires Gemini CLI + Tasker. Stores no keys.",
-      "status": "alpha", "risk": "normal", "repo": "synth-tasker-gen", "icon": "🧩", "order": 13
+      "risk": "normal", "repo": "synth-tasker-gen", "icon": "🧩", "order": 13
     },
     {
       "slug": "claude-bridge", "name": "SYNTH.CLAUDE BRIDGE", "seriesIndex": 12, "port": 4922, "category": "ops",
       "tagline": "Wire Tasker to Claude Code, both ways.",
       "summary": "Turnkey Android/Tasker <-> Claude Code link: Claude -> phone via allowlisted am broadcast, phone -> Claude via an inbox folder (never auto-run), plus ready-to-import Tasker profiles. Requires Termux + Claude Code + Tasker; see docs/CLAUDE-TASKER-SETUP.md.",
-      "status": "alpha", "risk": "normal", "repo": "synth-claude-bridge", "icon": "🤖", "order": 14
+      "risk": "normal", "repo": "synth-claude-bridge", "icon": "🤖", "order": 14
     }
   ]
 }
