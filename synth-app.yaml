@@ -23,6 +23,6 @@ permissions:
   root: false
   network_outbound: false   # binds loopback only; starts local services
 release:
-  status: beta
+  status: alpha
   visibility: private
   license: Apache-2.0

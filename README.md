@@ -7,7 +7,7 @@
 **Android Control Center** — manage your local Termux services, background processes and automations from a central dashboard, right on your smartphone. From here you also install and control the other SYNTH tools.
 
 > Part of **SYNTH.UNIVERSE** · *Build your own mobile infrastructure.*
-> Status: **BETA** — install, setup and one-tap tool install were tested end-to-end in an isolated sandbox on a Galaxy Fold 7 (Termux, Node 24). Not yet field-tested on other devices; more screenshots to follow.
+> Status: **ALPHA** — install, setup and one-tap tool install were tested end-to-end in an isolated sandbox on a Galaxy Fold 7 (Termux, Node 24). Not yet field-tested on other devices; more screenshots to follow.
 
 <p align="center">
   <img src="web/assets/logo.jpg" alt="SYNTH Logo" width="120">
