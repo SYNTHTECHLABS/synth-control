@@ -22,7 +22,7 @@ const { spawn } = require('child_process');
 const discover = require('./discover');
 
 const APP = 'SYNTH.CONTROL';
-const VERSION = '0.5.1';
+const VERSION = '0.6.0';
 const SCHEMA = 'synth-control-registry/2';
 
 // ---- Paths (Blueprint 3.3) ----
